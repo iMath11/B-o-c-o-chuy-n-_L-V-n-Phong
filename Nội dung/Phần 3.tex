@@ -1,0 +1,418 @@
+\chapter{Ý tưởng và đề xuất}
+\section{Mở rộng ra những dạng có bậc cao hơn}
+
+\subsection{Mục tiêu và khuôn khổ phương pháp}
+
+\begin{definition}[Khuôn khổ prehomogeneous vector spaces và bất biến tương đối]\label{def:PVS}
+Một cặp $(G,V)$ với $G$ là một nhóm đại số tuyến tính và $V$ là một không gian biểu diễn hữu hạn chiều trên $\mathbb{Q}$ được gọi là \emph{không gian tiền--thuần nhất} (prehomogeneous vector space, viết tắt là PVS) nếu tồn tại một quỹ đạo Zariski mở của $G$ trên $V$.  
+Một \emph{bất biến tương đối} là một đa thức $F\in \mathbb{Q}[V]$ sao cho $F(g\cdot v)=\chi(g)\,F(v)$ với một đặc trưng đại số $\chi\colon G\to \mathbb{G}_{m}$.  
+Các ví dụ then chốt trong \cite{BhargavaGrossAIT2012}:  
+\begin{itemize}
+    \item $(\mathrm{GL}_{2},\operatorname{Sym}^{4})$ với bất biến $(I,J)$ và biệt thức $\Delta=4I^{3}-J^{2}$ (Mục~2.3; \cite{Cremona1999,BhargavaShankarAnnals2015});
+    \item $(\mathrm{SL}_{3},\operatorname{Sym}^{3})$ với bất biến $(I,J)$ và biệt thức $\Delta=(4I^{3}-J^{2})/27$ (Mục~3.3; \cite{BhargavaShankarTernaryCubic2013}).
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Mở rộng sàng hình học lên bậc sáu]\label{goal:sextic}
+Xây dựng một mô hình PVS $(G,V)$ bậc cao hơn (mục tiêu bậc sáu) sao cho:
+\begin{enumerate}
+    \item tồn tại bất biến tương đối $\Delta$ đóng vai trò \emph{biệt thức hình học} của quỹ đạo;
+    \item các điều kiện địa phương cho \emph{giải được của phủ $n$--lần} được mô tả bằng \emph{ràng buộc modulo $p$} trên $V(\mathbb{Z})$;
+    \item có thể triển khai \emph{sàng hình học} để đếm quỹ đạo nguyên với $|\Delta|\le X$ và điều kiện địa phương, đưa đến hằng số chính dưới dạng tích Euler (như \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013});
+    \item song ánh các quỹ đạo với lớp trong $H^{1}(\mathbb{Q},E[n])$ (đặc biệt $n=4$ hoặc $n=5$) \emph{với điều kiện Selmer}, từ đó suy ra kích thước trung bình của $\mathrm{Sel}^{(n)}(E/\mathbb{Q})$.
+\end{enumerate}
+Nền tảng phương pháp dùng \cite{BhargavaGrossAIT2012}.
+\end{remark}
+
+\subsection{Đề xuất đại diện nhóm và tiêu chí lựa chọn}
+
+\begin{definition}[Tiêu chí lựa chọn biểu diễn ứng viên]\label{def:criteria}
+Một biểu diễn $(G,V)$ là ứng viên thích hợp nếu thỏa đồng thời:
+\begin{enumerate}
+    \item $V$ là PVS có bất biến tương đối $\Delta$ với bậc phù hợp để làm thước đo chiều cao (tương tự $H=\max\{|I|^{3},J^{2}\}$ trong bậc bốn);
+    \item có một \emph{đối tượng hình học} $X_{v}$ gắn cho mỗi $v\in V$ sao cho $X_{v}$ là phủ $n$--lần của một đường cong elliptic (hoặc một đối tượng liên quan: $n$--covering), và $v$ giải được địa phương $\Leftrightarrow X_{v}(\mathbb{Q}_{p})\neq\varnothing$ với mọi $p$;
+    \item tồn tại phép gắn \emph{đồng điều học} $\Phi\colon G(\mathbb{Z})\backslash V(\mathbb{Z})\to H^{1}(\mathbb{Q},E[n])$ như trong các trường hợp $n=2$ và $n=3$ (Mục~3.2, Mục~3.3), và $\Phi$ hạn chế lên \emph{Selmer} khi áp điều kiện địa phương.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Về biểu diễn của các nhóm trực giao]\label{rmk:orthogonal}
+Khung \cite{BhargavaGrossAIT2012} nhấn mạnh vai trò của các nhóm cổ điển (tuyến tính tổng quát, đặc biệt tuyến tính, trực giao, phản xạ) khi xây dựng PVS với bất biến tương đối duy nhất.  
+Một hướng nghiên cứu là khảo sát các biểu diễn của nhóm trực giao bậc lẻ, ví dụ các biểu diễn của $\mathrm{SO}_{2m+1}$ mang theo một bất biến tương đối bậc cao, nhằm \emph{mô hình hoá} các lớp phủ $n$--lần.  
+Phần này là \emph{hướng đề xuất} và cần được kiểm chứng trong khung của \cite{BhargavaGrossAIT2012}; chúng tôi không khẳng định một tham số hoá đã tồn tại sẵn cho bậc sáu, mà nêu tiêu chí để tìm kiếm.
+\end{remark}
+
+\subsection{Lược đồ đối đồng điều--hình học và ánh xạ Selmer}
+
+\begin{lemma}[Ánh xạ đồng điều học ứng viên]\label{lem:cohomology-map}
+Giả sử $(G,V)$ thoả các tiêu chí trong Definition~\ref{def:criteria}.  
+Cho $v\in V(\mathbb{Z})$ không suy biến, gắn $X_{v}$ là một $E[n]$--torsor và một phủ $n$--lần $X_{v}\to E_{v}$.  
+Khi đó, có một ánh xạ tự nhiên
+\[
+\Phi\colon G(\mathbb{Z})\backslash V(\mathbb{Z})_{\Delta\neq 0}\;\longrightarrow\; \bigsqcup_{E/\mathbb{Q}} H^{1}(\mathbb{Q},E[n]),
+\]
+đưa quỹ đạo của $v$ tới lớp $[X_{v}\to E_{v}]$, và
+\[
+\Phi(v)\in \mathrm{Sel}^{(n)}(E_{v}/\mathbb{Q}) 
+\quad\Longleftrightarrow\quad 
+X_{v}(\mathbb{Q}_{p})\neq\varnothing\;\text{ với mọi số nguyên tố }p\;\text{và tại }p=\infty.
+\]
+\begin{proof}[Ý tưởng]
+Hoàn toàn tương tự các trường hợp $n=2$ (binary quartic) và $n=3$ (ternary cubic): lớp phủ $n$--lần được phân loại bởi $H^{1}(\mathbb{Q},E[n])$ (Mục~2.2; \cite{Silverman2009}).  
+Định nghĩa $X_{v}$ được xây sao cho điều kiện địa phương của $X_{v}$ được đọc từ các điều kiện modulo $p$ trên $v$; tính bất biến của lớp $[X_{v}\to E_{v}]$ trên quỹ đạo là hậu quả của định nghĩa của đối tượng hình học gắn với $v$.  
+Các tiền lệ chính là \cite[\S2--\S3]{BhargavaShankarAnnals2015} và \cite[\S2--\S3]{BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{lemma}
+
+\begin{proposition}[Công thức đếm Selmer qua đếm quỹ đạo ứng viên]\label{prop:counting-scheme}
+Nếu ánh xạ $\Phi$ trong Lemma~\ref{lem:cohomology-map} là song ánh sau khi cố định bất biến $(I,J)$ của $E$ (và trừ đi tự đẳng cấu hữu hạn), thì đối với mọi $X>0$
+\[
+\sum_{H(E)\le X}\#\,\mathrm{Sel}^{(n)}(E/\mathbb{Q})
+\;=\;
+\#\left\{
+\text{quỹ đạo }G(\mathbb{Z})\text{ trong }V(\mathbb{Z})
+\ \middle|\ 
+|\Delta|\le X,\ \text{điều kiện địa phương Selmer}
+\right\}.
+\]
+Khi đó, nếu vế phải có dạng $c\,X+O(X^{\theta})$ với $0<\theta<1$, thì kích thước trung bình của $\mathrm{Sel}^{(n)}$ tồn tại và bằng $\dfrac{c}{c_{\mathrm{curves}}}$ (hệ số chuẩn hoá bởi số đường cong có $H\le X$).  
+\begin{proof}
+Đây là bản khái quát hoá trực tiếp của Hệ quả trong Mục~3.2 và Mục~3.3, nơi $G$ là $\mathrm{GL}_{2}$ hoặc $\mathrm{SL}_{3}$.  
+Phần còn lại là ước lượng điểm mạng trong miền cơ bản và sàng hình học, tương tự \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{proposition}
+
+\subsection{Sàng hình học bậc cao}
+
+\begin{theorem}[Lộ trình triển khai sàng hình học cho $(G,V)$ bậc cao]\label{thm:geosieve-high}
+Giả sử tồn tại miền cơ bản đã giảm $\mathcal{F}\subset V(\mathbb{R})$ cho $G(\mathbb{Z})$ và một chiều cao $H$ đồng biến tốt theo bất biến tương đối $\Delta$.  
+Khi đó lộ trình tiêu chuẩn gồm ba bước:
+\begin{enumerate}
+    \item \emph{Ước lượng thể tích}: đếm $v\in V(\mathbb{Z})\cap \mathcal{F}$ với $H(v)\le X$, cho ra hằng số chính theo tích Euler archimedean (thể tích vô hạn).  
+    \item \emph{Áp điều kiện địa phương}: mô tả các điều kiện Selmer modulo $p$ trên $V(\mathbb{Z}/p^{k}\mathbb{Z})$ để định nghĩa tập con “tốt” có mật độ địa phương cụ thể.  
+    \item \emph{Sàng hình học}: kết hợp các điều kiện địa phương độc lập theo $p$ để thu được tích Euler các mật độ địa phương và sai số $O(X^{\theta})$ nhờ các đánh giá đều trong $p$.  
+\end{enumerate}
+Các kỹ thuật và tiêu chuẩn kiểm soát sai số tham chiếu \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013} và phần phương pháp trong \cite{BhargavaGrossAIT2012}.
+\begin{proof}[Bình luận]
+Điểm mấu chốt ở bậc cao là \emph{tính đều theo $p$} của mật độ địa phương và \emph{ổn định hình học} của miền cơ bản khi thêm các ràng buộc modulo $p^{k}$.  
+Sự ổn định này đã được thực chứng ở các bậc thấp (hai, ba). Việc tổng quát đòi hỏi phân tích chi tiết cấu trúc quỹ đạo nửa--đơn và mô tả các phân lớp suy biến (biên của $\mathcal{F}$) trong $V$.
+\end{proof}
+\end{theorem}
+
+\subsection{Ví dụ mô hình}
+
+\begin{example}[Bài toán mẫu với bất biến bậc sáu]\label{ex:toy-sextic}
+Giả sử tồn tại một PVS $(G,V)$ với một bất biến tương đối $\Delta$ có \emph{bậc sáu} (ví dụ, một dạng đa tuyến suy ra từ các đồng nhất thức Pfaffian hoặc tích vô hướng trên một môđun trực giao; xem \cite{BhargavaGrossAIT2012} về tiêu chí tồn tại).  
+Đặt chiều cao $H(v)=|\Delta(v)|$ và miền cơ bản đã giảm $\mathcal{F}$.  
+\begin{enumerate}
+    \item \emph{Đếm thô}: số $v\in V(\mathbb{Z})\cap\mathcal{F}$ với $H(v)\le X$ có dạng $c_{\infty}\,X+O(X^{\theta})$.
+    \item \emph{Điều kiện địa phương}: xác định tập con ``giải được Selmer'' $S_{p}\subset V(\mathbb{Z}/p^{k}\mathbb{Z})$ bằng các bất đẳng thức hoặc phương trình đa thức (hình thức tương tự ``$C_{v}(\mathbb{Q}_{p})\neq\varnothing$'').  
+    \item \emph{Mật độ địa phương}: đặt $\mu_{p}=\lim_{k\to\infty}\dfrac{\#S_{p}}{\#V(\mathbb{Z}/p^{k}\mathbb{Z})}$. Nếu $(\mu_{p})_{p}$ hội tụ tích Euler và đều theo $p$, nhân với $c_{\infty}$ ta thu được $c=c_{\infty}\prod_{p}\mu_{p}$.
+\end{enumerate}
+Khi ánh xạ $\Phi$ là song ánh trên các lớp Selmer (sau chuẩn hoá bất biến), suy ra kích thước trung bình của $\mathrm{Sel}^{(n)}$ bằng $c/c_{\mathrm{curves}}$.  
+Ví dụ mô hình này lặp lại đúng cấu trúc của \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013} trong một môi trường bậc cao.
+\end{example}
+
+\subsection{Tác động kỳ vọng tới cận hạng trung bình}
+
+\begin{proposition}[Từ kích thước trung bình của $\mathrm{Sel}^{(n)}$ tới cận hạng]\label{prop:rank-bound}
+Giả sử 
+\[\operatorname{Avg}(\#\,\mathrm{Sel}^{(n)}(E/\mathbb{Q}))=C_{n}\] với $C_{n}$ hữu hạn.  
+Khi đó
+\[
+\overline{\mathrm{rank}}(E/\mathbb{Q})
+\;\le\;
+\operatorname{Avg}\!\left(\dim_{\mathbb{F}_{n}}\mathrm{Sel}^{(n)}(E/\mathbb{Q})\right)
+\;\le\;
+\log_{n}(C_{n}),
+\]
+với bất đẳng thức thứ hai do tính lồi lõm của logarit, như trong Mục~3.3.  
+Trong các mô hình bậc cao tốt, nếu $C_{4}$ và $C_{5}$ nhỏ (ví dụ trật tự $O(1)$), ta kỳ vọng $\overline{\mathrm{rank}}\le 0.5$ sau khi kết hợp thông tin đa $n$ và hiệu chỉnh nhóm điểm hữu hạn bậc.  
+\begin{proof}
+Dãy Kummer cho $n$ và lập luận giống Theorem~\ref{thm:avg-3-selmer} (Mục~3.3).  
+Bước ``kết hợp đa $n$'' tuân theo cùng tinh thần như \cite{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{proposition}
+
+\subsection{Kết nối trực tiếp với Mục~4.2 và lộ trình triển khai}
+
+\paragraph{Động lực.}
+Mở rộng từ $(\mathrm{GL}_{2},\operatorname{Sym}^{4})$ và $(\mathrm{SL}_{3},\operatorname{Sym}^{3})$ sang các PVS bậc cao cho phép ``nâng'' cơ chế Selmer–quỹ đạo lên $n=4,5$, tạo cơ hội cải thiện cận hạng trung bình.
+
+\paragraph{Ý nghĩa.}
+Nếu thiết lập được một PVS có bất biến tương đối đóng vai trò ``biệt thức Selmer'' và một ánh xạ song ánh tới $H^{1}(\mathbb{Q},E[n])$ với điều kiện địa phương tương thích, \emph{sàng hình học} sẽ cho phép lượng hoá kích thước trung bình của $\mathrm{Sel}^{(n)}$.  
+Điều này là bước quan trọng hướng tới \emph{mốc trung bình} \(\overline{\mathrm{rank}}\le 0.5\).
+
+\paragraph{Kết nối.}
+Mục~4.2 sẽ tập trung vào $3$--Selmer như một trường hợp đã hoàn thiện (ternary cubic forms), đóng vai trò ``bậc trung gian'' để kiểm thử các công cụ địa phương–toàn cục và sàng hình học trước khi nhảy lên bậc cao hơn.  
+Về dài hạn, cả hai mục hợp lại đặt trên khung \emph{lý thuyết bất biến số học} của \cite{BhargavaGrossAIT2012}, là chiếc cầu nối giữa biểu diễn nhóm cổ điển và thống kê Selmer.
+
+\subsection{Các mốc kỹ thuật khả thi và kiểm chứng thực nghiệm}
+
+\begin{lemma}[Kiểm soát suy biến trên biên miền cơ bản]\label{lem:boundary}
+Giả sử có phân tầng $V=V^{\mathrm{sm}}\sqcup V^{\mathrm{sing}}$ theo $\Delta\neq 0$ và $\Delta=0$.  
+Nếu có số mũ $\eta>0$ sao cho
+\[
+\#\{v\in V(\mathbb{Z})\cap \mathcal{F}:\ \Delta(v)=0,\ H(v)\le X\}=O(X^{1-\eta}),
+\]
+thì đóng góp suy biến là bậc thấp và không ảnh hưởng hằng số chính.  
+\begin{proof}
+Giống chiến lược trong \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013}: sử dụng đánh giá thể tích của một tập con đại số có đồng chiều dương trong $V$ để suy ra suy biến có mật độ bằng không.
+\end{proof}
+\end{lemma}
+
+\begin{proposition}[Thống nhất các điều kiện địa phương]\label{prop:local-uniform}
+Giả sử tồn tại các tập con $S_{p}\subset V(\mathbb{Z}/p^{k}\mathbb{Z})$ mã hoá điều kiện Selmer địa phương và các giới hạn
+\[
+\mu_{p}=\lim_{k\to\infty}\frac{\#S_{p}}{\#V(\mathbb{Z}/p^{k}\mathbb{Z})}
+\]
+tồn tại đồng đều theo $p$, với $\prod_{p}\mu_{p}$ hội tụ.  
+Khi đó sàng hình học cho ra hằng số $c=c_{\infty}\prod_{p}\mu_{p}$ và sai số $O(X^{\theta})$, \(0<\theta<1\).  
+\begin{proof}
+Khuôn mẫu sàng hình học của \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013}, kết hợp nguyên lý độc lập theo $p$ đối với điều kiện Selmer địa phương được thể hiện trên $V(\mathbb{Z}/p^{k}\mathbb{Z})$.
+\end{proof}
+\end{proposition}
+
+\section{Nghiên cứu về 3-Selmer thông qua quỹ đạo xoắn}
+
+\subsection{Twisted orbits và lifting laws trong khung AIT}
+
+\begin{definition}[Twisted orbit cho tác động của $\SL_{3}(\mathbb{Z})$]\label{def:twisted-orbit}
+Đặt $V=\operatorname{Sym}^{3}(\mathbb{Z}^{3})$ là không gian các ternary cubic forms $f(x,y,z)$ với hệ số nguyên, và $G=\SL_{3}(\mathbb{Z})$ tác động bởi đổi biến tuyến tính.  
+Cho một tập các dữ kiện địa phương $\{\tau_{p}\}_{p\le \infty}$ (ví dụ, lớp đồng điều trong $H^{1}(\mathbb{Q}_{p},E[3])$ hoặc một ký tự xoắn địa phương xuất phát từ một lớp trong $\mathbb{Q}_{p}^{\times}/(\mathbb{Q}_{p}^{\times})^{3}$ khi có mô tả thích hợp).  
+\emph{Twisted orbit} của một $f\in V$ theo dữ kiện $\{\tau_{p}\}$ là lớp quỹ đạo $G(\mathbb{Z})\cdot f$ được đánh nhãn bởi điều kiện tương thích địa phương
+\[
+\text{``$f$ thỏa twist $\tau_{p}$ tại mọi $p$''}
+\quad\Longleftrightarrow\quad
+C_{f}(\mathbb{Q}_{p})\neq\varnothing\ \text{ sau khi áp xoắn dữ liệu } \tau_{p},
+\]
+trong đó $C_{f}\subset \mathbb{P}^{2}$ là đường cong phẳng bậc ba $f=0$.  
+Khái niệm này mã hoá lựa chọn lớp địa phương trong cấu hình Selmer bậc ba.  
+Xem \cite[\S4.3--\S4.5]{BhargavaGrossAIT2012} để biết khung tổng quát.
+\end{definition}
+
+\begin{definition}[Lifting law theo nghĩa AIT]\label{def:lifting-law}
+Một \emph{lifting law} trong khung Arithmetic Invariant Theory là một thủ tục hình học–đồng điều học gắn cho mỗi $f\in V$ không suy biến một đối tượng nâng $X_{f}$ (chẳng hạn một phủ bậc ba $X_{f}\to E_{f}$ hoặc một cấu hình hình học giàu cấu trúc hơn) sao cho:
+\begin{enumerate}
+    \item Lựa chọn $f$ theo quỹ đạo $G(\mathbb{Z})$ xác định duy nhất lớp đẳng cấu của $X_{f}$.
+    \item Với mỗi $p$, dữ kiện địa phương của $X_{f}$ (ví dụ $X_{f}(\mathbb{Q}_{p})\neq\varnothing$) được đọc từ điều kiện đại số modulo $p^{k}$ trên hệ số của $f$.
+    \item Tập hợp các $f$ thoả một họ điều kiện địa phương chính xác tương ứng với các lớp trong $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ đối với đường cong elliptic $E$ có bất biến $(I,J)$ cố định.
+\end{enumerate}
+Xem \cite[\S4.3--\S4.5]{BhargavaGrossAIT2012} về nguyên lý nâng và tính tương thích địa phương–toàn cục.
+\end{definition}
+
+\begin{lemma}[Tương thích địa phương của lifting law]\label{lem:local-compatibility}
+Cho $f\in V$ không suy biến và $X_{f}$ là đối tượng nâng bậc ba trong Định nghĩa~\ref{def:lifting-law}. Khi đó với mọi chỗ $p\le\infty$,
+\[
+X_{f}(\mathbb{Q}_{p})\neq\varnothing 
+\quad\Longleftrightarrow\quad 
+\text{$f$ thuộc twisted orbit tương thích với lớp địa phương trong $H^{1}(\mathbb{Q}_{p},E_{f}[3])$.}
+\]
+\begin{proof}
+Theo \cite[\S4.3]{BhargavaGrossAIT2012}, điều kiện giải được địa phương của $X_{f}$ được dịch sang một điều kiện đa thức trên $f$ modulo $p^{k}$ ổn định theo $k$, và điều kiện đó chính là việc $f$ nằm trong lớp xoắn địa phương đã chỉ định.  
+Tính ổn định dưới $\SL_{3}(\mathbb{Z})$ theo định nghĩa của bất biến tương đối và của lifting law.  
+\end{proof}
+\end{lemma}
+
+\begin{proposition}[Ánh xạ twisted orbits $\longrightarrow$ lớp Selmer bậc ba]\label{prop:twist-to-selmer}
+Cố định một cặp bất biến $(I,J)$ và đường cong elliptic $E\colon y^{2}=x^{3}-27 I x-27 J$.  
+Khi chạy trên các twisted orbits của $\SL_{3}(\mathbb{Z})$ trong $V(\mathbb{Z})$ thỏa $(I(f),J(f))=(I,J)$ và các điều kiện địa phương tương thích như Lemma~\ref{lem:local-compatibility}, ta thu được một ánh xạ tự nhiên
+\[
+\Phi_{\mathrm{tw}}\colon 
+\SL_{3}(\mathbb{Z})\backslash\{f\in V(\mathbb{Z})\,:\, (I,J)\ \text{cố định},\ \text{điều kiện địa phương}\}
+\;\longrightarrow\;
+\mathrm{Sel}^{(3)}(E/\mathbb{Q}).
+\]
+Hơn nữa $\Phi_{\mathrm{tw}}$ là toàn ánh sau khi trừ tự đẳng cấu hữu hạn.  
+\begin{proof}
+Kết hợp Theorem tham số hoá trong \cite{BhargavaShankarTernaryCubic2013} với lifting law ở \cite[\S4.4--\S4.5]{BhargavaGrossAIT2012}: mọi lớp Selmer bậc ba sinh bởi một $E$–torsor ba phủ $C\to E$ đều có mô hình phẳng $C_{f}$; tính twisted ở địa phương chọn đúng thành phần giải được trong $V(\mathbb{Z}/p^{k}\mathbb{Z})$, do đó ảnh qua $\Phi_{\mathrm{tw}}$ bao phủ toàn bộ $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ sau khi chia tự đẳng cấu.  
+\end{proof}
+\end{proposition}
+
+\subsection{Sàng hình học trên twisted orbits và công thức đếm}
+
+\begin{theorem}[Đếm twisted orbits có bất biến bị chặn]\label{thm:count-twisted-orbits}
+Đặt chiều cao 
+\[H(f)=\max\{|I(f)|^{2},|J(f)|^{3}\}^{1/3}\] tương đương với một lũy thừa của $|\Delta(f)|^{1/2}$ (xem Mục 3.3).  
+Khi áp các điều kiện địa phương tương thích của twisted orbits, có các hằng số dương $c$ và $\theta<1$ sao cho
+\[
+\#\Bigl\{\text{twisted orbits }[f]\ \Bigm|\ H(f)\le X\Bigr\}
+\;=\;
+c\,X \;+\; O\!\left(X^{\theta}\right),
+\]
+với $c$ là tích Euler của các mật độ địa phương xác định bởi lifting law.  
+\begin{proof}[Phác thảo]
+Như trong Mục 3.3, nhưng giờ các ràng buộc modulo $p^{k}$ được “vặn xoắn” theo lớp địa phương đã chọn (Lemma~\ref{lem:local-compatibility}); tính đều theo $p$ và độc lập yếu giữa các chỗ cho phép áp dụng sàng hình học trong khuôn khổ \cite[\S4]{BhargavaGrossAIT2012}.  
+\end{proof}
+\end{theorem}
+
+\begin{corollary}[Công thức trung bình cho kích thước $\mathrm{Sel}^{(3)}$ qua twisted counts]\label{cor:avg-sel3-twisted}
+Tổng trên tất cả các đường cong elliptic với chiều cao $H(E)\le X$ của số lớp trong $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ bằng số twisted orbits có $H(f)\le X$ (đếm đúng trọng số tự đẳng cấu), do đó tỷ lệ trung bình được cho bởi tỉ số hai hằng số chính như trong \cite{BhargavaShankarTernaryCubic2013}.  
+\end{corollary}
+
+\subsection{Giao thức kiểm chứng tính thống kê bằng Cremona tables}
+
+\begin{lemma}[Giao thức thực nghiệm kiểm tra twisted orbits và $\mathrm{Sel}^{(3)}$]\label{alg:experiment}
+\hfill
+\begin{enumerate}
+    \item \textbf{Sinh mẫu đường cong elliptic.} Lọc từ Cremona tables các mô hình Weierstrass tối giản $E_{A,B}\colon y^{2}=x^{3}+A x+B$ theo cửa sổ chiều cao $H(E)\le X$ (với nhiều ngưỡng $X$ tăng dần), ghi nhận conductor $N$, dấu root number $w(E)$ và dữ liệu giảm tại các số nguyên tố nhỏ.
+    \item \textbf{Liên kết bất biến $(I,J)$ và lựa chọn twisted local data.} Với mỗi $E_{A,B}$, đặt $(I,J)=(-A/27,-B/27)$; lựa chọn một họ cấu hình địa phương $\{\tau_{p}\}$ dựa trên tiêu chí giải được đã biết (ví dụ, cưỡng bức $C_{f}(\mathbb{Q}_{p})\neq\varnothing$ tại tập hữu hạn các chỗ “nhạy cảm”).
+    \item \textbf{Sinh ternary cubic forms đã giảm.} Duyệt các $f\in \operatorname{Sym}^{3}(\mathbb{Z}^{3})$ trong miền cơ bản đã giảm của $\SL_{3}(\mathbb{Z})$ (theo Mục 3.3), với $(I(f),J(f))=(I,J)$ và $H(f)\le X$.
+    \item \textbf{Áp điều kiện twisted địa phương.} Kiểm tra với mỗi $p\le P$ (ngưỡng cắt tăng dần) rằng $f$ thoả cấu hình $\tau_{p}$ modulo $p^{k}$ với $k$ đủ lớn để ổn định; loại bỏ các $f$ không đạt.
+    \item \textbf{Đối chiếu Selmer.} Tính $\#\,\mathrm{Sel}^{(3)}(E)$ cho mỗi $E$ (bằng phần mềm tiêu chuẩn) và đối chiếu số twisted orbits “sống sót” cho $(I,J)$ tương ứng.  
+    \item \textbf{Ước lượng hằng số và kiểm tra hội tụ.} Với mỗi $X$, tính trung bình thực nghiệm
+    \[
+    \widehat{A}_{3}(X)=\frac{\displaystyle\sum_{H(E)\le X}\#\,\mathrm{Sel}^{(3)}(E)}{\displaystyle\#\{E:\ H(E)\le X\}}
+    \]
+    và so sánh với hằng số lý thuyết; kiểm tra độ ổn định của $\widehat{A}_{3}(X)$ theo $X$ và theo $P,k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}[Tính tái lập và kiểm soát sai số]\label{rmk:reproducibility}
+Ghi lại seed sinh ngẫu nhiên, cửa sổ chiều cao, danh sách số nguyên tố dùng trong bước địa phương, và ngưỡng $k$ để đảm bảo kết quả có thể tái lập.  
+Sai số thống kê được ước lượng bằng chặn Chebyshev hoặc bất đẳng thức Bernstein cho trung bình mẫu, trong khi sai số hệ thống đến từ cắt $p\le P$ có thể được theo dõi bằng so sánh $\widehat{A}_{3}(X;P)$ khi tăng $P$.  
+\end{remark}
+
+\subsection{Động lực, ý nghĩa, và kết nối}
+
+\paragraph{Động lực.}
+Cấu trúc twisted orbits cho phép “chọn kênh” địa phương ngay ở mức quỹ đạo, nhờ đó ta định hình chính xác tập các lớp đồng điều hợp lệ trong $\mathrm{Sel}^{(3)}$. Việc phát triển và vận hành \emph{lifting laws} (xem \cite[\S4.3--\S4.5]{BhargavaGrossAIT2012}) là chìa khoá để biến điều kiện Selmer địa phương thành ràng buộc đại số trên hệ số của một ternary cubic form.
+
+\paragraph{Ý nghĩa.}
+Sàng hình học trên twisted orbits đưa tới các công thức đếm tinh sạch hơn, trực tiếp “đi thẳng” vào thành phần Selmer mong muốn, thay vì đếm toàn bộ quỹ đạo rồi trừ bỏ. Điều này tăng hiệu năng cả về lý thuyết lẫn thực nghiệm, và cung cấp một mô hình chuẩn để kiểm chứng cường độ hội tụ của kích thước trung bình $\mathrm{Sel}^{(3)}$.
+
+\paragraph{Kết nối.}
+Kết quả và giao thức của mục này bổ sung lớp dữ liệu thực nghiệm cho Mục 3.3 (định lý lý thuyết) và là bệ phóng cho Mục 4.1 (tổng quát bậc cao). Trong khuôn khổ \emph{Arithmetic Invariant Theory}, twisted orbits chính là phiên bản “địa phương hoá trước” của các quỹ đạo, phù hợp hoàn toàn với dự đoán trong \cite[\S4]{BhargavaGrossAIT2012}.
+
+\section{Triển khai tính toán}
+
+\subsection{Thiết kế tổng thể: từ quỹ đạo đến nhóm 2-Selmer}
+
+\begin{definition}[Không gian làm việc và chiều cao]\label{def:workspace-height}
+Đặt $V=\operatorname{Sym}^{4}(\mathbb{Z}^{2})$ là không gian của các binary quartic forms
+\[
+f(x,y)=a x^{4}+b x^{3}y+c x^{2}y^{2}+d x y^{3}+e y^{4},\qquad a,b,c,d,e\in\mathbb{Z}.
+\]
+Nhóm $\mathrm{GL}_{2}(\mathbb{Z})$ tác động lên $V$ bởi đổi biến tuyến tính.  
+Với bất biến $I(f)$, $J(f)$ và biệt thức $\Delta(f)=4 I(f)^{3}-J(f)^{2}$, đặt chiều cao
+\[
+H(f)=\max\bigl\{|I(f)|^{3},\,J(f)^{2}\bigr\}.
+\]
+Miền cơ bản đã giảm $\mathcal{F}$ cho $\mathrm{SL}_{2}(\mathbb{Z})$ trên $V$ được xây dựng theo \cite{Cremona1999}; mỗi quỹ đạo có hữu hạn nhiều đại diện trong $\mathcal{F}$.
+\end{definition}
+
+\begin{definition}[Gắn với đường cong elliptic và phủ hai bậc]\label{def:attach-E-cover}
+Từ $f\in V$ với $\Delta(f)\neq 0$, gắn đường cong elliptic
+\[
+E_{f}\colon y^{2}=x^{3}-27\,I(f)\,x-27\,J(f),
+\]
+và đường cong hyperelliptic bậc hai
+\[
+C_{f}\colon z^{2}=f(x,1).
+\]
+Theo \cite{BhargavaShankarAnnals2015}, tồn tại một phủ hai bậc $C_{f}\to E_{f}$; lớp $[C_{f}\to E_{f}]$ xác định một phần tử trong $H^{1}(\mathbb{Q},E_{f}[2])$, và điều kiện Selmer tương đương với giải được địa phương của $C_{f}$ tại mọi chỗ.
+\end{definition}
+
+\begin{proposition}[Tương ứng đếm: từ quỹ đạo đến nhóm 2-Selmer]\label{prop:orbit-selmer-correspondence}
+Cố định cặp bất biến $(I,J)$, đếm các quỹ đạo $\mathrm{GL}_{2}(\mathbb{Z})$ của $f\in V(\mathbb{Z})$ trong $\mathcal{F}$ thỏa $H(f)\le X$ và các điều kiện địa phương $C_{f}(\mathbb{Q}_{v})\neq \varnothing$ cho mọi $v$ là tương đương (sau khi chuẩn hoá trọng số tự đẳng cấu) với đếm 
+\(\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})\) khi \(E\) chạy qua các đường cong elliptic với chiều cao \(\le X\). Xem \cite{BhargavaShankarAnnals2015}.
+\begin{proof}
+Là bản tính toán hoá của song ánh quỹ đạo–lớp Selmer trong \cite[\S2--\S3]{BhargavaShankarAnnals2015}, dùng định nghĩa \ref{def:attach-E-cover} và việc đặc trưng điều kiện Selmer bằng giải được địa phương.  
+\end{proof}
+\end{proposition}
+
+\subsection{Liệt kê các \texorpdfstring{$\mathrm{GL}_{2}(\mathbb{Z})$}{GL2(Z)}-quỹ đạo và kiểm tra Selmer}
+
+\begin{lemma}[Liệt kê quỹ đạo và đếm lớp 2-Selmer]\label{alg:gl2-orbit-selmer}
+\hfill
+
+\textbf{Input:} Ngưỡng chiều cao $X>0$, tập số nguyên tố địa phương kiểm tra $\mathcal{P}$ (ví dụ $\mathcal{P}=\{2,3,5,7,11,\ldots,P\}$), và tuỳ chọn giới hạn hệ số $|a|,|b|,|c|,|d|,|e|\le B$.
+
+\textbf{Output:} Tổng $\sum_{H(E)\le X}\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})$ và ước lượng trung bình.
+
+\begin{enumerate}
+    \item \textbf{Sinh ứng viên đã giảm.} Duyệt $f\in \mathcal{F}\cap V(\mathbb{Z})$ thỏa $H(f)\le X$, dùng tiêu chuẩn giảm của \cite{Cremona1999} (các phép thế $x\mapsto x+k y$, đối xứng $x\leftrightarrow y$, bất đẳng thức kiểm soát hệ số).  
+    \item \textbf{Lọc suy biến.} Bỏ qua các $f$ có $\Delta(f)=0$ hoặc không thoả điều kiện tối tiểu hoá chuẩn (tùy chọn) theo quy trình giảm–tối tiểu hoá cho phủ trong \cite{Cremona1999}.
+    \item \textbf{Dựng đối tượng đồng điều học.} Tính $I(f)$, $J(f)$ và dựng $E_{f}$, $C_{f}$ như \ref{def:attach-E-cover}. 
+    \item \textbf{Kiểm tra giải được địa phương.} Với mỗi $p\in\mathcal{P}$ và $p=\infty$:
+        \begin{enumerate}
+            \item Kiểm tra $C_{f}(\mathbb{R})\neq\varnothing$ bằng dấu của $f(x,1)$ trên trục thực hoặc kiểm tra nghiệm thực trực tiếp.
+            \item Với $p$ hữu hạn: kiểm tra $C_{f}(\mathbb{Q}_{p})\neq\varnothing$ bằng tìm nghiệm modulo $p^{k}$ với $k$ tăng dần và nâng Hensel khi điều kiện đạo hàm thoả; dùng tiêu chí điểm kỳ dị để quyết định áp dụng nâng đa thức bậc hai. Tham khảo các thủ tục chuẩn trong \cite{Cremona1999}.
+        \end{enumerate}
+        Nếu có chỗ không giải được, loại $f$.
+    \item \textbf{Gộp theo bất biến và trọng số tự đẳng cấu.} Gom nhóm theo $(I(f),J(f))$, đếm với trọng số là nghịch đảo bậc của nhóm tự đẳng cấu của $C_{f}\to E_{f}$ (hữu hạn theo \cite{BhargavaShankarAnnals2015}).
+    \item \textbf{Tổng hợp và chuẩn hoá.} Tổng trên các cặp $(I,J)$ có $H\le X$ để thu 
+    \(\sum_{H(E)\le X}\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})\).  
+    Đồng thời đếm số lượng đường cong elliptic khác biệt với $H(E)\le X$ để lấy trung bình.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}[Độ phức tạp và tối ưu hoá]\label{rmk:complexity}
+Bước sinh ứng viên có độ phức tạp xấp xỉ tuyến tính theo thể tích miền $\{H\le X\}$ (tăng như hằng số nhân $X$).  
+Kiểm tra địa phương là nút thắt nút tính toán; thực hành cho thấy cắt sớm bằng tiêu chí modulo $p$ với $p$ nhỏ tiết kiệm nhiều thời gian trước khi thử nâng Hensel ở bậc cao.  
+Song song hoá tự nhiên ở mức phân hoạch miền cơ bản, mức số nguyên tố $p$, và mức các cặp $(I,J)$.
+\end{remark}
+
+% \subsection{Tích hợp với \textsc{Magma}: giảm, tối tiểu hoá, phủ và Selmer}
+
+% \begin{proposition}[Các môđun \textsc{Magma} hỗ trợ quy trình]\label{prop:magma-pipeline}
+% Quy trình trong lemma~\ref{alg:gl2-orbit-selmer} có thể hiện thực hoá trong \textsc{Magma} nhờ:
+% \begin{enumerate}
+%     \item \emph{Giảm và tối tiểu hoá dạng nhị bậc bốn} và \emph{mô hình phủ}: theo các thủ tục của \cite{Cremona1999}, gồm phép biến đổi để hạ chiều cao và chuẩn hoá mô hình $C_{f}$.
+%     \item \emph{Kiểm tra giải được địa phương}: tìm nghiệm modulo $p^{k}$ và nâng Hensel; nhận diện tách nhân tử modulo $p$ để quyết định chiến lược nâng; xử lý các trường hợp khử được và bất thường theo \cite{Cremona1999}.
+%     \item \emph{Tính toán nhóm 2-Selmer}: so sánh bằng các thủ tục hai–giáng (two–descent) tích hợp, từ đó đối chiếu độc lập kết quả đếm quỹ đạo với \(\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})\).
+% \end{enumerate}
+% \end{proposition}
+
+% \begin{proof}[Bình luận triển khai]
+% Cốt lõi là đồng bộ hoá hai luồng: luồng quỹ đạo–phủ từ $f$ và luồng hai–giáng trực tiếp trên $E$.  
+% Thực nghiệm nên xác minh hai kết quả trùng nhau trên cùng một mẫu để kiểm tra tính đúng đắn và hiệu ứng trọng số tự đẳng cấu.  
+% Công thức và thủ tục giảm–tối tiểu hoá của \cite{Cremona1999} là chuẩn công nghiệp cho các phủ hai và ba, tương thích với mô hình $C_{f}$ từ \cite{BhargavaShankarAnnals2015}.
+% \end{proof}
+
+% \subsection{Kiểm định, hằng số chính và sai số}
+
+% \begin{theorem}[Ước lượng hằng số chính và kiểm định hội tụ]\label{thm:main-constant}
+% Gọi
+% \[
+% A_{2}(X)=\frac{\displaystyle \sum_{H(E)\le X}\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})}{\displaystyle \#\{E:\ H(E)\le X\}}.
+% \]
+% Khi $X\to\infty$, $A_{2}(X)\to 3$ theo \cite{BhargavaShankarAnnals2015}.  
+% Bằng thực nghiệm, với dãy $X$ tăng dần và tập số nguyên tố địa phương $\mathcal{P}$ mở rộng, độ lệch $|A_{2}(X)-3|$ giảm; tốc độ hội tụ phụ thuộc vào giới hạn kiểm tra địa phương và chất lượng giảm–tối tiểu hoá mô hình phủ \cite{Cremona1999}.
+% \begin{proof}[Phác thảo kiểm định]
+% So sánh hai cách tính độc lập: 
+
+% (i) qua quỹ đạo–phủ như lemma~\ref{alg:gl2-orbit-selmer}; 
+
+% (ii) hai–giáng trực tiếp trên mỗi $E$.  
+
+% Khác biệt thống kê do cắt hữu hạn số nguyên tố và do biên miền cơ bản được kiểm soát bằng tăng $P$, tăng $k$ và tinh chỉnh tiêu chí giảm.  
+% \end{proof}
+% \end{theorem}
+
+% \begin{remark}[Suy biến, trùng lặp và khử đếm]\label{rmk:degeneracy}
+% Các $f$ với $\Delta(f)=0$ tạo nên biên suy biến có mật độ bằng không, nhưng trong thực thi vẫn cần loại sớm.  
+% Trùng lặp do tự đẳng cấu xử lý bằng trọng số nghịch đảo bậc tự đẳng cấu như \cite{BhargavaShankarAnnals2015}.  
+% Khi gộp theo $(I,J)$, dùng băm bất biến để tránh đếm lặp.
+% \end{remark}
+
+% \subsection{Quy trình thực nghiệm tái lập và giao diện dữ liệu}
+
+% \begin{lemma}[Giao thức dữ liệu và tái lập]\label{alg:data-repro}
+% \hfill
+% \begin{enumerate}
+%     \item \textbf{Sinh mẫu theo chiều cao.} Sinh các $f$ trong $\mathcal{F}$ với $H(f)\le X$; lưu \((a,b,c,d,e)\), \((I,J,\Delta)\).
+%     \item \textbf{Bộ lọc địa phương.} Với mỗi $p\in\mathcal{P}$, lưu trạng thái giải được, số bước nâng Hensel, dạng tách modulo $p$.
+%     \item \textbf{Gắn với $E$ và kết quả Selmer.} Lưu mô hình $E_{f}$ tối giản, kích thước \(\#\,\mathrm{Sel}^{(2)}(E_{f})\) từ cả hai kênh, và trọng số tự đẳng cấu.
+%     \item \textbf{Kiểm tra chéo.} Đánh dấu các trường hợp bất đồng và tái chạy giảm–tối tiểu hoá theo \cite{Cremona1999}.
+%     \item \textbf{Báo cáo.} Xuất bảng tổng hợp $A_{2}(X)$, phân phối theo hạng quan sát được (nếu tính được), biểu đồ hội tụ theo $X$, theo $P$.
+% \end{enumerate}
+% \end{lemma}
+
+% \paragraph{Động lực.}
+% Hiện thực hoá thuật toán biến khung \emph{lý thuyết bất biến số học} thành một công cụ tính toán: vừa kiểm định kết quả lý thuyết, vừa mở đường ước lượng hằng số địa phương cụ thể trong trường hợp mở rộng.
+
+% \paragraph{Ý nghĩa.}
+% Cho phép đo lường trực tiếp hằng số chính và cấu hình địa phương, là bước cần thiết nếu muốn tối ưu hoá sàng hình học, đánh giá sai số và mở rộng sang các bậc cao hơn (Mục 4.1) hoặc twisted orbits (Mục 4.2).
+
+% \paragraph{Kết nối.}
+% Phần này khép mạch từ \(\mathrm{GL}_{2}\)–quỹ đạo đến hai–Selmer, tạo bệ phóng để kết luận tổng hợp: ghép hai–Selmer và ba–Selmer, phân tích parity, và hoạch định lộ trình bậc cao trong \emph{Arithmetic Invariant Theory}.

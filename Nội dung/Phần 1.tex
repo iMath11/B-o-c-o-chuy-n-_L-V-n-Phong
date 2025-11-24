@@ -1,0 +1,481 @@
+\chapter{Kiến thức chuẩn bị}
+\section{Đường cong elliptic và nhóm Mordell--Weil}
+
+\subsection{Mô hình Weierstrass, tính trơn và nhóm điểm}
+
+\begin{definition}[Mô hình Weierstrass, biệt thức, bất biến $j$]\label{def:weierstrass}
+Cho một trường $k$ có đặc số khác $2$ và khác $3$. Một \emph{đường cong elliptic} $E$ trên $k$ là một đường cong trơn, xạ ảnh, giống $1$, cùng với một điểm gốc $O \in E(k)$. Khi đó $E$ đẳng cấu với một đường trong $\mathbb{P}^{2}$ có phương trình Weierstrass
+\[
+E \colon y^{2} \;=\; x^{3} + a\,x + b,\qquad a,b \in k,
+\]
+thoả mãn điều kiện \emph{biệt thức}
+\[
+\Delta(E) \;=\; -16\left(4a^{3} + 27b^{2}\right)\;\neq\;0,
+\]
+và \emph{bất biến $j$} được cho bởi
+\[
+j(E) \;=\; -1728\,\dfrac{4a^{3}}{\Delta(E)} \;=\; 1728\,\dfrac{4a^{3}}{4a^{3}+27b^{2}}.
+\]
+Điểm $O$ là điểm tại vô cực $[0:1:0]$ của mô hình xạ ảnh của $E$. Xem \cite[Chương~III,~\S1--\S3]{Silverman2009}.
+\end{definition}
+
+\begin{proposition}[Tính trơn tương đương với biệt thức khác không]\label{prop:smoothness}
+Với phương trình Weierstrass ngắn $y^{2}=x^{3}+a x + b$ trên $k$ có đặc số khác $2,3$, đường cong phẳng tương ứng là trơn nếu và chỉ nếu $4a^{3}+27b^{2}\neq 0$, tức là $\Delta(E)\neq 0$.
+\begin{proof}
+Điều kiện trơn tương đương với việc hệ các đạo hàm riêng $\partial F/\partial x = -\left(3x^{2}+a\right)$ và $\partial F/\partial y = 2y$ không đồng thời triệt tiêu tại một nghiệm của $F(x,y)=y^{2}-x^{3}-a x - b=0$. Một điểm kỳ dị phải thoả $y=0$ và $x$ thoả $3x^{2}+a=0$, thay vào phương trình nhận được $x^{3}+a x + b=0$. Hai điều kiện này có nghiệm đồng thời nếu và chỉ nếu đa thức $x^{3}+a x + b$ có nghiệm bội, điều này tương đương với $4a^{3}+27b^{2}=0$. Chi tiết xem \cite[Chương~III,~\S1]{Silverman2009}.
+\end{proof}
+\end{proposition}
+
+\begin{theorem}[Luật nhóm kiểu tiếp tuyến-dây cung]\label{thm:group-law}
+Tập $E(k)$ các điểm $k$–hữu tỉ của một đường cong elliptic $E$ cùng với phép cộng hình học (được xác định bằng quy tắc tiếp tuyến-dây cung với điểm đơn vị $O$) tạo thành một nhóm giao hoán. Hơn nữa, luật nhóm là cho bởi các công thức hữu tỉ trong toạ độ $(x,y)$, nên $E$ là một \emph{nhóm đại số} trên $k$. Xem \cite[Chương~III,~\S2]{Silverman2009}.
+\begin{proof}
+Cho $P,Q\in E(\bar{k})$. Đường thẳng qua $P$ và $Q$ (hoặc tiếp tuyến tại $P$ nếu $P=Q$) cắt $E$ tại điểm thứ ba $R$ theo định lý Bezout. Đặt $P\oplus Q$ là phép đối xứng của $R$ qua trục hoành, và xác định $O$ là phần tử đơn vị. Các tiên đề nhóm được kiểm chứng bằng hình học giao hoán và đẳng thức đối xứng của đa thức trung gian. Xem \cite[Chương~III,~\S2]{Silverman2009}.
+\end{proof}
+\end{theorem}
+
+\begin{corollary}\label{cor:algebraic-formulas}
+Trong mô hình Weierstrass thu gọn, nếu $P=(x_{1},y_{1})$ và $Q=(x_{2},y_{2})$ với $x_{1}\neq x_{2}$, thì
+\[
+\lambda=\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}},\qquad
+x(P\oplus Q)=\lambda^{2}-x_{1}-x_{2},\qquad
+y(P\oplus Q)=\lambda\bigl(x_{1}-x(P\oplus Q)\bigr)-y_{1}.
+\]
+Nếu $P=Q$ và $y_{1}\neq 0$, thì
+\[
+\lambda=\dfrac{3x_{1}^{2}+a}{2y_{1}},\qquad
+x(2P)=\lambda^{2}-2x_{1},\qquad
+y(2P)=\lambda\bigl(x_{1}-x(2P)\bigr)-y_{1}.
+\]
+Xem \cite[Chương~III,~\S2]{Silverman2009}.
+\end{corollary}
+
+\subsection{Định lý Mordell--Weil, phép nhân theo một số nguyên và dãy Kummer}
+
+\begin{definition}[Nhân theo một số nguyên và nhóm điểm $n$–lần]\label{def:multiplication-by-n}
+Cho số nguyên dương $n$. Ánh xạ nhân theo $n$
+\[
+[n]\colon E \longrightarrow E,\qquad P\longmapsto nP,
+\]
+là một phép bao phủ đẳng điều trên $\bar{k}$ có hạng $n^{2}$. Hạt nhân của $[n]$ là nhóm hữu hạn
+\[
+E[n] \;=\; \{P\in E(\bar{k}) \colon nP=O\},
+\]
+có lực lượng $n^{2}$ nếu đặc số của $k$ không chia hết $n$. Xem \cite[Chương~III,~\S6--\S7]{Silverman2009}.
+\end{definition}
+
+\begin{proposition}[dãy khớp ngắn trên nhóm điểm]\label{prop:short-exact-on-points}
+Với mọi trường $k$, ta có dãy khớp ngắn các nhóm đại số
+\[
+0 \longrightarrow E[n] \longrightarrow E \xrightarrow{[n]} E \longrightarrow 0,
+\]
+hiểu theo nghĩa Dãy khớp của các nhóm đại số trên $\bar{k}$, và tương thích với tác động của nhóm Galois tuyệt đối của $k$. Xem \cite[Chương~III,~\S6]{Silverman2009}.
+\begin{proof}
+Tính khớp ở phía trái là hiển nhiên theo định nghĩa $E[n]$. Tính toàn ánh ở phía phải theo định lý cơ bản về cấu trúc của phép nhân theo một số nguyên trên dạng elliptic: $[n]$ là một phép bao phủ đẳng điều hữu hạn, do đó là toàn ảnh trên $\bar{k}$. Xem \cite[Chương~III,~\S6]{Silverman2009}.
+\end{proof}
+\end{proposition}
+
+\begin{definition}[Nhóm Mordell--Weil, hạng]\label{def:mordell-weil}
+Với một trường toàn phương $k$ (đặc biệt là $k=\mathbb{Q}$), \emph{định lý Mordell--Weil} khẳng định rằng nhóm các điểm $k$–hữu tỉ $E(k)$ là một nhóm abel hữu hạn sinh:
+\[
+E(k)\;\cong\; \mathbb{Z}^{r}\;\oplus\; E(k)_{\mathrm{tors}},
+\]
+trong đó $E(k)_{\mathrm{tors}}$ là nhóm các điểm hữu hạn bậc và $r\in\mathbb{Z}_{\ge 0}$ được gọi là \emph{hạng Mordell--Weil} của $E$ trên $k$. Xem \cite[Chương~VIII,~\S1--\S4]{Silverman2009}.
+\end{definition}
+
+\begin{theorem}[Định lý Mordell--Weil cho $k=\mathbb{Q}$]\label{thm:mordell-weil}
+Với mọi đường cong elliptic $E$ trên $\mathbb{Q}$, nhóm $E(\mathbb{Q})$ là một nhóm abel hữu hạn sinh. Xem \cite[Chương~VIII,~\S1--\S4]{Silverman2009}.
+\begin{proof}[Phác thảo theo Silverman]
+Chứng minh tiêu chuẩn gồm hai phần: \emph{định lý Mordell--Weil yếu} và \emph{phương pháp độ cao}. Bước thứ nhất khẳng định $E(\mathbb{Q})/nE(\mathbb{Q})$ hữu hạn cho mọi số nguyên dương $n$, sử dụng dãy Kummer và lý thuyết đồng điều Galois ở mức độ cơ bản; bước thứ hai xây dựng độ cao chuẩn tắc và sử dụng phương pháp giảm vô hạn để suy ra hữu hạn sinh. Chi tiết xem \cite[Chương~VIII]{Silverman2009}.
+\end{proof}
+\end{theorem}
+
+\begin{proposition}[Nhóm thương $E(k)/nE(k)$ là hữu hạn]\label{prop:weak-mw}
+Cho $k$ là một trường số và $n$ là một số nguyên dương. Khi đó nhóm thương $E(k)/nE(k)$ là hữu hạn. Xem \cite[Chương~VIII,~\S1]{Silverman2009}.
+\begin{proof}[Phác thảo]
+Từ dãy khớp ngắn Mệnh đề~\ref{prop:short-exact-on-points} và lý thuyết đồng điều Galois bậc một (Kummer) thu được một đơn ánh $E(k)/nE(k)\hookrightarrow H^{1}(k,E[n])$. Vế phải là một nhóm Galois đồng điều của một môđun Galois hữu hạn, do đó hữu hạn khi $k$ là trường số. Chi tiết xem \cite[Chương~VIII,~\S1]{Silverman2009}.
+\end{proof}
+\end{proposition}
+
+\subsection{Dãy Kummer đồng điều và hệ quả đối với nhóm Mordell--Weil}
+
+\begin{theorem}[Dãy Kummer trong đồng điều Galois]\label{thm:kummer}
+Cho một trường $k$ và số nguyên dương $n$ không chia hết đặc số của $k$. Xét dãy khớp ngắn các nhóm đại số trên $k$
+\[
+0 \longrightarrow E[n] \longrightarrow E \xrightarrow{[n]} E \longrightarrow 0.
+\]
+Áp dụng hàm tử đối đồng điều $H^{i}(k,-)$ cho dãy này, ta được một dãy dài khớp; cắt tại các bậc thấp, nhận được dãy khớp ngắn
+\[
+0 \longrightarrow \dfrac{E(k)}{nE(k)} \longrightarrow H^{1}(k,E[n]) \longrightarrow H^{1}(k,E)[n] \longrightarrow 0.
+\]
+Xem \cite[Phụ lục~B,~\S2; Chương~VIII,~\S1]{Silverman2009}.
+\begin{proof}
+Do $[n]\colon E\to E$ là toàn ánh trên $\bar{k}$ và $E[n]$ là hạt nhân, dãy \[0\to E[n]\to E\to E\to 0\] là khớp và là dãy các đối tượng Galois. Áp dụng dãy khớp dài các đối đồng điều Galois ta có
+\[
+0\to E[n](k)\to E(k)\xrightarrow{[n]} E(k)\to H^{1}(k,E[n])\to H^{1}(k,E)\xrightarrow{[n]} H^{1}(k,E)\to\cdots
+\]
+Vế trái suy ra $E(k)/nE(k)$ nhúng vào $H^{1}(k,E[n])$. Ảnh của $H^{1}(k,E[n])$ là hạt nhân của phép nhân theo $n$ trên $H^{1}(k,E)$, tức là phần con $n$–lần của $H^{1}(k,E)$. Từ đó dãy khớp ngắn như đã nêu. Xem \cite[Phụ lục~B,~\S2]{Silverman2009}.
+\end{proof}
+\end{theorem}
+
+\begin{corollary}[Định lý Mordell--Weil dạng yếu nhóm Selmer]\label{cor:weak-and-selmer-motivation}
+Từ Định lý~\ref{thm:kummer} suy ra một đơn ánh tự nhiên
+\[
+\dfrac{E(k)}{nE(k)} \;\hookrightarrow\; H^{1}(k,E[n]).
+\]
+Khi $k$ là trường số, nhóm $H^{1}(k,E[n])$ là hữu hạn, do đó $\dfrac{E(k)}{nE(k)}$ là hữu hạn, tức là định lý Mordell--Weil yếu. Hơn nữa, khi xét các điều kiện địa phương tại mọi chốn $v$  của $k$ và áp đặt điều kiện giải được địa phương, ta thu được \emph{nhóm Selmer bậc $n$} như một nhóm con hữu hạn của $H^{1}(k,E[n])$ chứa ảnh của $\dfrac{E(k)}{nE(k)}$. Điều này cho thấy nhóm Selmer cung cấp một \emph{cận trên} đối với hạng của $E(k)$. Xem \cite[Chương~VIII,~\S1; Chương~X,~\S4]{Silverman2009}.
+\end{corollary}
+
+\subsection{Ý nghĩa, liên kết và hướng sang mục nhóm Selmer}
+
+\paragraph{Động cơ nghiên cứu.}
+Định nghĩa \emph{hạng} trong Định nghĩa~\ref{def:mordell-weil} đo số lượng phần tử sinh tự do độc lập trong $E(k)$. Từ dãy Kummer Định lý~\ref{thm:kummer}, việc hiểu $\dfrac{E(k)}{nE(k)}$ quy về hiểu $H^{1}(k,E[n])$ cùng với các ràng buộc địa phương–toàn cục. Điều này dẫn tự nhiên đến khái niệm \emph{nhóm Selmer bậc $n$}, một nhóm con hữu hạn của $H^{1}(k,E[n])$ thu được bằng cách áp đặt tính giải được địa phương ở mọi chỗ. Do có một đơn ánh $\dfrac{E(k)}{nE(k)} \hookrightarrow \mathrm{Sel}^{(n)}(E/k)$, số chiều trên trường $\mathbb{F}_{n}$ của nhóm Selmer cho một cận trên của hạng Mordell--Weil.
+
+\paragraph{Liên kết.}
+Phần này đã thiết lập:
+\begin{itemize}
+    \item cấu trúc hình học và đại số cơ bản của đường cong elliptic qua mô hình Weierstrass, tính trơn và luật nhóm (Định nghĩa~\ref{def:weierstrass}, Mệnh đề~\ref{prop:smoothness}, Định lý~\ref{thm:group-law});
+    \item nền tảng phép nhân theo một số nguyên, nhóm điểm $n$–lần và dãy khớp ngắn trên các điểm (Định nghĩa~\ref{def:multiplication-by-n}, Mệnh đề~\ref{prop:short-exact-on-points});
+    \item nội dung cốt lõi của định lý Mordell--Weil và phiên bản yếu liên quan đến hữu hạn tính của $E(k)/nE(k)$ (Định nghĩa~\ref{def:mordell-weil}, Định lý~\ref{thm:mordell-weil}, Mệnh đề~\ref{prop:weak-mw});
+    \item dãy Kummer và đơn ánh vào đồng điều Galois $H^{1}(k,E[n])$, là điểm xuất phát tự nhiên để giới thiệu nhóm Selmer ở mục tiếp theo (Định lý~\ref{thm:kummer}, Hệ quả~\ref{cor:weak-and-selmer-motivation}).
+\end{itemize}
+
+Trong mục tiếp theo, chúng ta sẽ xây dựng đầy đủ \emph{định nghĩa nhóm Selmer} bậc $n$ và \emph{nhóm Tate–Shafarevich}, trình bày sơ đồ địa phương–toàn cục tương ứng, và giải thích rõ ràng vì sao kích thước trung bình của các nhóm Selmer kiểm soát cận trên của hạng trung bình khi đường cong elliptic được sắp xếp theo độ cao; đây chính là cầu nối đến phương pháp của Bhargava và Shankar dựa trên lý thuyết bất biến số học và đếm quỹ đạo nguyên \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013,BhargavaGrossAIT2012}.
+
+\section{Nhóm Selmer và nhóm Tate--Shafarevich}
+
+\subsection{Đối đồng điều Galois thứ nhất và môđun Galois $E[p]$}
+
+\begin{definition}\label{def:E[p]-and-H1}
+
+Cho một số nguyên tố $p$ khác đặc số của trường cơ sở.  
+Với một đường cong elliptic $E$ trên $\mathbb{Q}$, nhóm điểm $p$ lần
+\[
+E[p]\;=\;\{P\in E(\overline{\mathbb{Q}})\colon pP=O\}
+\]
+là một môđun Galois hữu hạn của nhóm Galois tuyệt đối 
+$\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$, với cấu trúc nhóm abel đẳng cấu với 
+$(\mathbb{Z}/p\mathbb{Z})^{2}$ trên một mở Zariski của tham số.  
+Đồng điều Galois bậc một của $E[p]$ được định nghĩa bởi
+\[
+H^{1}(\mathbb{Q},E[p])\;=\;H^{1}\!\left(\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}),\,E[p]\right),
+\]
+và tương tự cho các trường địa phương $\mathbb{Q}_{v}$, ta có \(H^{1}(\mathbb{Q}_{v},E[p])\).  
+Xem \cite[Phụ lục~B,~\S2; Chương~VIII,~\S1]{Silverman2009}.
+\end{definition}
+
+\begin{proposition}[Dãy Kummer toàn cục và địa phương]\label{prop:global-local-kummer}
+Từ dãy khớp ngắn các nhóm đại số
+\[
+0\;\longrightarrow\;E[p]\;\longrightarrow\;E\xrightarrow{[p]}E\;\longrightarrow\;0,
+\]
+áp dụng đồng điều Galois thu được dãy dài khớp toàn cục và địa phương.  
+Ở mức bậc thấp, ta có dãy Kummer toàn cục
+\[
+0\;\longrightarrow\;\dfrac{E(\mathbb{Q})}{pE(\mathbb{Q})}\;\longrightarrow\;H^{1}(\mathbb{Q},E[p])\;\longrightarrow\;H^{1}(\mathbb{Q},E)[p]\;\longrightarrow\;0,
+\]
+và với mỗi chốn $v$  của $\mathbb{Q}$, dãy Kummer địa phương
+\[
+0\;\longrightarrow\;\dfrac{E(\mathbb{Q}_{v})}{pE(\mathbb{Q}_{v})}\;\longrightarrow\;H^{1}(\mathbb{Q}_{v},E[p])\;\longrightarrow\;H^{1}(\mathbb{Q}_{v},E)[p]\;\longrightarrow\;0.
+\]
+Xem \cite[Phụ lục~B,~\S2; Chương~VIII,~\S1]{Silverman2009}.
+\begin{proof}
+Đây là hệ quả trực tiếp của dãy khớp dài đối đồng điều Galois áp dụng lên dãy khớp ngắn \(0\to E[p]\to E\xrightarrow{[p]}E\to 0\).  
+Tính khớp ở hai đầu dùng việc $[p]$ là toàn ảnh trên $\overline{\mathbb{Q}}$ và hạt nhân là $E[p]$.  
+Phiên bản địa phương tương tự áp dụng cho $\mathbb{Q}_{v}$.  
+Chi tiết xem \cite[Phụ lục~B,~\S2]{Silverman2009}.
+\end{proof}
+\end{proposition}
+
+\subsection{Định nghĩa nhóm Selmer và nhóm Tate--Shafarevich}
+
+\begin{definition}[Ánh xạ địa phương hoá và nhóm Tate--Shafarevich]\label{def:sha}
+Kí hiệu 
+\[\mathrm{res}_{v}\colon H^{1}(\mathbb{Q},E)\to H^{1}(\mathbb{Q}_{v},E)\] 
+là ánh xạ địa phương hoá.  
+\emph{Nhóm Tate--Shafarevich} của $E$ được định nghĩa là
+\[
+\Sha(E/\mathbb{Q})\;=\;\ker\!\left(H^{1}(\mathbb{Q},E)\;\xrightarrow{\prod_{v}\mathrm{res}_{v}}\;\prod_{v}H^{1}(\mathbb{Q}_{v},E)\right).
+\]
+Nó đo lường sự sai sót của nguyên lý địa phương–toàn cục cho các không gian đồng luân bậc một của $E$.  
+Xem \cite[Chương~X,~\S4]{Silverman2009}.
+\end{definition}
+
+\begin{definition}[Nhóm Selmer bậc $p$]\label{def:selmer}
+Với một số nguyên tố $p$, \emph{nhóm Selmer bậc $p$} của $E$ trên $\mathbb{Q}$ được định nghĩa là tập các lớp đồng điều toàn cục $c\in H^{1}(\mathbb{Q},E[p])$ sao cho với mọi chốn $v$  của $\mathbb{Q}$, ảnh địa phương $\mathrm{res}_{v}(c)\in H^{1}(\mathbb{Q}_{v},E[p])$ nằm trong ảnh của ánh xạ Kummer địa phương 
+\[
+\delta_{v}\colon E(\mathbb{Q}_{v})/pE(\mathbb{Q}_{v})\longrightarrow H^{1}(\mathbb{Q}_{v},E[p]).
+\]
+Ký hiệu
+\[
+\mathrm{Sel}^{(p)}(E/\mathbb{Q})\;=\;\{\,c\in H^{1}(\mathbb{Q},E[p])\;:\;\forall v,\;\mathrm{res}_{v}(c)\in \mathrm{im}(\delta_{v})\,\}.
+\]
+Xem \cite[Chương~VIII,~\S1; Chương~X,~\S4]{Silverman2009} và sơ đồ minh hoạ trong \cite[\S3]{Poonen2015}.
+\end{definition}
+
+\begin{proposition}[Sơ đồ địa phương–toàn cục của nhóm Selmer]\label{prop:selmer-diagram}
+Các ánh xạ Kummer toàn cục và địa phương lập thành sơ đồ giao hoán có hàng và cột khớp:
+% \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+% 	0 \&\& {\dfrac{E(\mathbb{Q}}{pE(\mathbb{Q})}} \&\& {H^1(\mathbb{Q},E[p])} \&\& {H^1(\mathbb{Q},E)[p]} \&\& 0 \\
+% 	\\
+% 	0 \&\& {\prod_{v}\dfrac{E(\mathbb{Q}_v}{pE(\mathbb{Q}_v)}} \&\& {\prod_{v}H^1(\mathbb{Q}_v,E[p])} \&\& {\prod_{v}H^1(\mathbb{Q}_v,E)[p]} \&\& 0
+% 	\arrow[from=1-1, to=1-3]
+% 	\arrow[from=1-3, to=1-5]
+% 	\arrow["{\prod_{v}\text{loc}_v}"{description}, from=1-3, to=3-3]
+% 	\arrow[from=1-5, to=1-7]
+% 	\arrow["{\prod_{v}\text{res}_v}"{description}, from=1-5, to=3-5]
+% 	\arrow[from=1-7, to=1-9]
+% 	\arrow["{\prod_v\text{res}_v}"{description}, from=1-7, to=3-7]
+% 	\arrow[from=3-1, to=3-3]
+% 	\arrow[from=3-3, to=3-5]
+% 	\arrow[from=3-5, to=3-7]
+% 	\arrow[from=3-7, to=3-9]
+% \end{tikzcd}
+% \]
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=\linewidth]{Nội dung/Screenshot 2025-11-02 at 22.43.14.png}
+\end{figure}
+trong đó các mũi tên dọc là tích của các ánh xạ địa phương hoá $\mathrm{res}_{v}$.  
+Khi đó $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ chính là nghịch ảnh của $\prod_{v}\mathrm{im}(\delta_{v})$ trong $H^{1}(\mathbb{Q},E[p])$.  
+Xem \cite[\S3]{Poonen2015}.
+\end{proposition}
+\begin{proof}
+Giao hoán của sơ đồ và tính khớp theo hàng là nội dung của Mệnh đề~\ref{prop:global-local-kummer}.  
+Định nghĩa của $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ chính là điều kiện địa phương về ảnh thuộc $\mathrm{im}(\delta_{v})$ cho mọi $v$, tương đương với việc phần tử toàn cục có địa phương hoá thuộc tích $\prod_{v}\mathrm{im}(\delta_{v})$.  
+Do đó $\mathrm{Sel}^{(p)}$ là nghịch ảnh của tích này.
+\end{proof}
+
+
+\subsection{Dãy khớp ngắn cơ bản và ý nghĩa địa phương--toàn cục}
+
+\begin{theorem}[dãy khớp ngắn cho nhóm Selmer và nhóm Tate--Shafarevich]\label{thm:selmer-sha-short-exact}
+Có dãy khớp ngắn
+\[
+0\;\longrightarrow\;\dfrac{E(\mathbb{Q})}{pE(\mathbb{Q})}\;\longrightarrow\;\mathrm{Sel}^{(p)}(E/\mathbb{Q})\;\longrightarrow\;\Sha(E/\mathbb{Q})[p]\;\longrightarrow\;0.
+\]
+Xem \cite[Chương~VIII,~\S1; Chương~X,~\S4]{Silverman2009}.
+\begin{proof}
+Từ dãy Kummer toàn cục (Mệnh đề~\ref{prop:global-local-kummer}) có đơn ánh 
+\(\dfrac{E(\mathbb{Q})}{pE(\mathbb{Q})}\hookrightarrow H^{1}(\mathbb{Q},E[p])\).  
+Ảnh của đơn ánh này nằm trong $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ vì với mọi $v$, hợp phần địa phương thuộc $\mathrm{im}(\delta_{v})$.  
+Khi xét ánh xạ tự nhiên $\mathrm{Sel}^{(p)}(E/\mathbb{Q})\to H^{1}(\mathbb{Q},E)[p]$, ảnh của mọi phần tử trong $\mathrm{Sel}^{(p)}$ thuộc $\Sha(E/\mathbb{Q})[p]$ vì ảnh địa phương của chúng bằng $0$.  
+Như vậy thu được một toàn cấu với hạt nhân là ảnh của $\dfrac{E(\mathbb{Q})}{pE(\mathbb{Q})}$, cho ra dãy khớp ngắn đã nêu.
+\end{proof}
+\end{theorem}
+
+\begin{corollary}[Ý nghĩa địa phương–toàn cục]\label{cor:local-global-obstruction}
+Nhóm $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ đo lường khớp các lớp đồng điều toàn cục có dữ liệu địa phương tương thích với việc đến từ điểm địa phương theo Kummer.  
+dãy khớp ngắn trong Theorem~\ref{thm:selmer-sha-short-exact} cho thấy $\Sha(E/\mathbb{Q})[p]$ đo lường phần thiếu hụt giữa các lớp Selmer và các lớp đến từ $\dfrac{E(\mathbb{Q})}{pE(\mathbb{Q})}$.  
+Nói cách khác, $\Sha$ là cái cản trở của nguyên lý địa phương–toàn cục đối với các không gian thuần nhất chính bậc một của $E$.  
+Xem \cite[\S3]{Poonen2015}.
+\end{corollary}
+
+\subsection{Hệ quả đối với hạng và tính hữu hạn}
+
+\begin{proposition}[Cận trên của hạng qua nhóm Selmer]\label{prop:rank-bound-selmer}
+Kí hiệu $r=\mathrm{rank}\,E(\mathbb{Q})$ và $t=\dim_{\mathbb{F}_{p}}E(\mathbb{Q})[p]$.  
+Khi đó
+\[
+r \;\le\; \dim_{\mathbb{F}_{p}}\mathrm{Sel}^{(p)}(E/\mathbb{Q})\;-\;t.
+\]
+Xem \cite[Chương~VIII,~\S1]{Silverman2009}.
+\begin{proof}
+Từ dãy khớp ngắn $0\to E(\mathbb{Q})/pE(\mathbb{Q})\to \mathrm{Sel}^{(p)}\to \Sha[p]\to 0$ suy ra
+\[
+\dim_{\mathbb{F}_{p}}\left(E(\mathbb{Q})/pE(\mathbb{Q})\right)\;\le\;\dim_{\mathbb{F}_{p}}\mathrm{Sel}^{(p)}(E/\mathbb{Q}).
+\]
+Mặt khác $E(\mathbb{Q})\cong \mathbb{Z}^{r}\oplus E(\mathbb{Q})_{\mathrm{tors}}$, nên
+\(\dim_{\mathbb{F}_{p}}\left(E(\mathbb{Q})/pE(\mathbb{Q})\right)=r+t\).  
+Suy ra bất đẳng thức đã nêu.
+\end{proof}
+\end{proposition}
+
+\begin{theorem}[Tính hữu hạn của nhóm Selmer]\label{thm:selmer-finiteness}
+Với mỗi số nguyên tố $p$, nhóm $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ là hữu hạn.  
+Xem \cite[Chương~VIII,~\S1; Chương~X,~\S4]{Silverman2009}.
+\begin{proof}[Phác thảo chứng minh]
+Do $E[p]$ là một môđun Galois hữu hạn, nhóm $H^{1}(\mathbb{Q},E[p])$ là hữu hạn sinh trên $\mathbb{Z}/p\mathbb{Z}$.  
+Các điều kiện địa phương trong định nghĩa Selmer chỉ cho phép một tập con bị chặn bởi các ràng buộc tại hữu hạn nhiều chỗ không tầm thường, từ đó suy ra hữu hạn.  
+Chi tiết xem \cite[Chương~VIII,~\S1]{Silverman2009}.
+\end{proof}
+\end{theorem}
+
+\subsection{Lược đồ địa phương--toàn cục theo Poonen và liên hệ với bất biến}
+
+\begin{proposition}[Lược đồ địa phương–toàn cục kiểu Poonen]\label{prop:poonen-diagram}
+Có một cách nhìn trực quan cho $\mathrm{Sel}^{(p)}(E/\mathbb{Q})$ như là giao của ảnh Kummer toàn cục với điều kiện địa phương trong tích các nhóm đồng điều địa phương:
+\[
+\mathrm{Sel}^{(p)}(E/\mathbb{Q})
+\;=\;
+\ker\!\left(
+H^{1}(\mathbb{Q},E[p])\;\xrightarrow{\prod_{v}\mathrm{res}_{v}}\;
+\dfrac{\prod_{v}H^{1}(\mathbb{Q}_{v},E[p])}{\prod_{v}\mathrm{im}(\delta_{v})}
+\right).
+\]
+Biểu diễn này nhấn mạnh bản chất địa phương–toàn cục của nhóm Selmer.  
+Xem \cite[\S3, Sơ đồ minh hoạ]{Poonen2015}.
+\begin{proof}
+Theo Mệnh đề~\ref{prop:selmer-diagram}, $\mathrm{Sel}^{(p)}$ chính là nghịch ảnh của $\prod_{v}\mathrm{im}(\delta_{v})$ trong tích $\prod_{v}H^{1}(\mathbb{Q}_{v},E[p])$.  
+Viết điều kiện đó dưới dạng hạt nhân của ánh xạ thương như trên cho ta công thức đã nêu.
+\end{proof}
+\end{proposition}
+
+\paragraph{Động lực.}
+Định nghĩa và Dãy khớp của nhóm Selmer thể hiện rõ ràng rằng nhóm này đo lường các lớp đồng điều toàn cục tương thích với dữ liệu địa phương sinh ra từ các điểm địa phương.  
+Phần dư chính xác $\Sha(E/\mathbb{Q})[p]$ đo lường vật cản còn lại của nguyên lý địa phương–toàn cục.  
+Do đó kích thước của $\mathrm{Sel}^{(p)}$ cho một cận trên có hiệu lực đối với hạng Mordell--Weil.
+
+\paragraph{Liên kết.}
+Trong các phần tiếp theo, ta sẽ nối kết cách hiểu đồng điều ở trên với mô tả hình học–bất biến của các lớp Selmer.  
+Trường hợp $p=2$, các lớp của $\mathrm{Sel}^{(2)}(E/\mathbb{Q})$ có thể được mã hoá bằng các quỹ đạo nguyên của dạng bậc bốn hai biến có bất biến bị chặn, dẫn đến kết quả kích thước trung bình bằng $3$ của nhóm $2$–Selmer \cite{BhargavaShankarAnnals2015}.  
+Trường hợp $p=3$, mô tả tương tự qua dạng bậc 3 ba biến dẫn đến kích thước trung bình bằng $4$ \cite{BhargavaShankarTernaryCubic2013}.  
+Khuôn khổ \emph{lý thuyết bất biến số học} của Bhargava và Gross \cite{BhargavaGrossAIT2012} cung cấp ngôn ngữ thống nhất để triển khai các tham số hoá này trong các biểu diễn tiền-thuần nhất.
+
+\section{Dạng bậc hai hai biến và dạng bậc bốn hai biến}
+
+\subsection{Không gian $\operatorname{Sym}^{4}(\mathbb{Z}^{2})$ và tác động của $\GL_{2}(\mathbb{Z})$}
+
+\begin{definition}[Dạng bậc bốn hai biến và không gian biểu diễn]\label{def:quartic-space}
+Một \emph{dạng bậc bốn hai biến} là một đa thức thuần nhất bậc bốn trong hai biến
+\[
+f(x,y)\;=\;a\,x^{4}+b\,x^{3}y+c\,x^{2}y^{2}+d\,x\,y^{3}+e\,y^{4},
+\qquad a,b,c,d,e\in\mathbb{Z}.
+\]
+Tập tất cả các dạng như vậy tạo thành một dàn $\mathbb{Z}$–môđun hạng 5:
+\[
+V\;=\;\operatorname{Sym}^{4}(\mathbb{Z}^{2})
+\;\cong\;\{\,f(x,y)\text{ như trên}\,\}.
+\]
+Cho một ma trận $g=\begin{pmatrix}\alpha & \beta\\ \gamma & \delta\end{pmatrix}\in \GL_{2}(\mathbb{Z})$, định nghĩa tác động \emph{đổi biến} (từ phải) lên $V$ bởi
+\[
+(g\cdot f)(x,y)\;=\;f\bigl((x,y)\,g\bigr)\;=\;f(\alpha x+\gamma y,\;\beta x+\delta y).
+\]
+Đây là tác động tuyến tính bảo toàn bậc và bảo toàn tính nguyên, do đó cung cấp một biểu diễn của $\GL_{2}(\mathbb{Z})$ trên $V$. Xem \cite[\S2]{Cremona1999}.
+\end{definition}
+
+\begin{proposition}[Tính chất đại số cơ bản của tác động]\label{prop:action-properties}
+Tác động ở Định nghĩa~\ref{def:quartic-space} thỏa các tính chất sau.
+\begin{enumerate}
+    \item Với mọi $g_{1},g_{2}\in \GL_{2}(\mathbb{Z})$ và $f\in V$,
+    \((g_{1}g_{2})\cdot f=g_{1}\cdot(g_{2}\cdot f)\) và $I\cdot f=f$, trong đó $I$ là ma trận đơn vị.
+    \item Mỗi quỹ đạo $\GL_{2}(\mathbb{Z})\cdot f$ nằm trọn trong lớp các dạng có cùng kiểu phân rã trên $\mathbb{P}^{1}$ (số lượng nghiệm đếm theo bội, xét trên $\overline{\mathbb{Q}}$).
+    \item Nếu $\det(g)=\pm 1$, thì $g$ là một phép đổi cơ sở nguyên của mạng $\mathbb{Z}^{2}$, vì thế ảnh $g\cdot f$ có cùng hệ số nguyên.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Ý chứng minh]
+Tính kết hợp của nhóm là hiển nhiên từ định nghĩa và mệnh đề về kiểu phân rã theo hình học đồng nhất bậc bốn dưới phép đổi biến tuyến tính. Tính nguyên được bảo toàn vì ma trận có hệ số nguyên và phép thế biến là tuyến tính theo hệ số. Xem \cite[\S2]{Cremona1999}.
+\end{proof}
+
+\subsection{Các bất biến cổ điển $I$, $J$, và biệt thức $\Delta$}
+
+\begin{definition}[Bất biến $I$, $J$ của dạng bậc bốn hai biến]\label{def:I-J}
+Với \[f(x,y)=a x^{4}+b x^{3}y+c x^{2}y^{2}+d x y^{3}+e y^{4}\in V\] các \emph{bất biến cổ điển} được định nghĩa bởi
+\[
+I(f)\;=\;12\,a e-3\,b d+c^{2},\qquad
+J(f)\;=\;72\,a c e+9\,b c d-27\,a d^{2}-27\,b^{2} e-2\,c^{3}.
+\]
+\emph{Biệt thức} (discriminant) được định nghĩa bởi
+\[
+\Delta(f)\;=\;4\,I(f)^{3}-J(f)^{2}.
+\]
+Các công thức này là chuẩn cổ điển được sử dụng nhất quán trong \cite[\S2]{Cremona1999} và tương thích với quy ước trong \cite{BhargavaShankarAnnals2015}.
+\end{definition}
+
+\begin{proposition}[Quy luật trọng số của các bất biến]\label{prop:weights}
+Với $g\in \GL_{2}(\mathbb{Z})$ và $f\in V$, ta có
+\[
+I(g\cdot f)\;=\;(\det g)^{4}\,I(f),\qquad
+J(g\cdot f)\;=\;(\det g)^{6}\,J(f),\qquad
+\Delta(g\cdot f)\;=\;(\det g)^{12}\,\Delta(f).
+\]
+Đặc biệt, khi $g\in \SL_{2}(\mathbb{Z})$ thì $I$, $J$, và $\Delta$ là bất biến tuyệt đối.
+\begin{proof}[Ý chứng minh]
+Các công thức $I$, $J$ là đa thức đồng nhất trong hệ số $a,b,c,d,e$ với bậc có trọng số lần lượt là bốn và sáu theo phép đổi biến tuyến tính bậc bốn. Dưới phép đổi biến bởi $g$, hệ số của $f$ biến đổi tuyến tính theo các phần tử của $g$; quy tắc biến đổi của các đa thức đồng nhất dẫn đến nhân tử $(\det g)^{w}$ với $w$ bằng trọng số. Từ đó suy ra các đẳng thức. Xem \cite[\S2]{Cremona1999}.
+\end{proof}
+\end{proposition}
+
+\begin{proposition}[Đặc trưng hình học của biệt thức]\label{prop:disc-geom}
+Ta có $\Delta(f)=0$ nếu và chỉ nếu đường cong phẳng bậc bốn $f(x,y)=0$ có điểm kỳ dị trên $\mathbb{P}^{1}$. Ngược lại, $\Delta(f)\neq 0$ nếu và chỉ nếu bốn nghiệm trên $\mathbb{P}^{1}_{\overline{\mathbb{Q}}}$ là phân biệt.
+\begin{proof}[Ý chứng minh]
+Biệt thức của một đa thức một biến bậc bốn là bình phương của tích các hiệu giữa các nghiệm, và trong ngữ cảnh thuần nhất, điều này tương đương với điều kiện không có nghiệm bội trên $\mathbb{P}^{1}$. Bất biến $\Delta(f)$ ở Định nghĩa~\ref{def:I-J} trùng với biệt thức cổ điển của $f(x,1)$ (lên đến một hằng số khác không cố định bởi quy ước), nên mô tả kỳ dị theo tiêu chuẩn Jacobi tương đương với $\Delta(f)=0$. Xem \cite[\S2]{Cremona1999}.
+\end{proof}
+\end{proposition}
+
+\begin{corollary}[Bất biến $j$ gắn với dạng bậc bốn hai biến]\label{cor:j-invariant}
+Khi $\Delta(f)\neq 0$, xác định
+\[
+j(f)\;=\;1728\,\dfrac{4\,I(f)^{3}}{\Delta(f)}.
+\]
+Với quy ước trong \cite{BhargavaShankarAnnals2015}, đường cong elliptic gắn với $f$ có mô hình Weierstrass tối giản
+\[
+E_{f}\colon\; y^{2}\;=\;x^{3}-27\,I(f)\,x-27\,J(f),
+\]
+với biệt thức $\Delta(E_{f})=-16\,(4\,(-27I)^{3}+27\,(-27J)^{2})=-16\cdot(-27)^{6}\,\Delta(f)$ và chuẩn tắc $j(E_{f})=j(f)$.
+\begin{proof}
+Thay trực tiếp và so sánh với công thức chuẩn của chuẩn tắc $j$ cho mô hình $y^{2}=x^{3}+A x+B$, đó là $j=1728\cdot \dfrac{4 A^{3}}{4 A^{3}+27 B^{2}}$, với $(A,B)=(-27 I(f),-27 J(f))$. Từ $\Delta(f)=4 I(f)^{3}-J(f)^{2}$ suy ra biểu thức $j(f)$ như trên. Xem \cite[\S2]{Cremona1999} và \cite{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{corollary}
+
+\subsection{Lý thuyết thu gọn cho các dạng bậc bốn hai biến theo Cremona}
+
+\begin{definition}[Độ cao theo bất biến]\label{def:height-invariants}
+Với $f\in V$ có $\Delta(f)\neq 0$, định nghĩa \emph{độ cao theo bất biến}
+\[
+H(f)\;=\;\max\bigl\{|I(f)|^{3},\;J(f)^{2}\bigr\}.
+\]
+Đây là một cỡ đo bền vững dưới $\SL_{2}(\mathbb{Z})$ và biến đổi theo quy luật
+$H(g\cdot f)=(\det g)^{12}\,H(f)$ khi $g\in \GL_{2}(\mathbb{Z})$. Xem \cite[\S3]{Cremona1999}.
+\end{definition}
+
+\begin{theorem}[Miền cơ bản và thuật toán giảm]\label{thm:reduction-cremona}
+Tồn tại một tập con $\mathcal{F}\subset V$ (gọi là \emph{miền cơ bản đã giảm}) sao cho:
+\begin{enumerate}
+    \item Mỗi quỹ đạo $\SL_{2}(\mathbb{Z})\cdot f$ chứa ít nhất một đại diện đã giảm $f^{\ast}\in\mathcal{F}$.
+    \item Số đại diện đã giảm trong mỗi quỹ đạo là hữu hạn, và bị khống chế bởi một hằng số tuyệt đối khi cố định $H(f)$.
+    \item Có một \emph{thuật toán giảm hữu hiệu} (dựa trên phép thế bởi các phép tịnh tiến $x\mapsto x+k y$ và các đối xứng $x\leftrightarrow y$) đưa $f$ về một $f^{\ast}$ trong $\mathcal{F}$, với các bất đẳng thức chuẩn hoá trên hệ số, ví dụ $|b|\leq c\leq |d|$ và các điều kiện dấu kiểm soát $\operatorname{sgn}(a)$, $\operatorname{sgn}(e)$ tùy cấu hình nghiệm của $f$. 
+\end{enumerate}
+Xem chi tiết các tiêu chuẩn và chứng minh trong \cite[\S3--\S5]{Cremona1999}.
+\begin{proof}[Phác thảo ý tưởng chứng minh]
+Tư tưởng chính là bắt chặn phần tử $f$ vào một miền cơ bản của tác động $\SL_{2}(\mathbb{Z})$ trên nón các dạng không suy biến bằng cách tối thiểu hoá một hàm Lyapunov rời rạc thích hợp, thường lấy từ các biểu thức của hệ số và bất biến. Bước then chốt là chứng minh rằng các phép thế $x\mapsto x+k y$ với $k\in\mathbb{Z}$ làm giảm một cách hữu hạn các độ lớn hệ số ngoài cùng, trong khi hoán vị $x\leftrightarrow y$ đảm bảo các điều kiện đối xứng cần thiết. Cuối cùng, sự hữu hiệu hóa đi qua việc kiểm soát độ cao $H(f)$: mỗi bước giảm làm không tăng và thường giảm $H(f)$, nên thuật toán phải dừng. Xem \cite[\S3--\S5]{Cremona1999}.
+\end{proof}
+\end{theorem}
+
+\begin{corollary}[Đếm theo độ cao]\label{cor:count-by-height}
+Cho $X>0$. Số $\SL_{2}(\mathbb{Z})$-quỹ đạo của các dạng bậc bốn hai biến nguyên $f$ với $H(f)\le X$ là hữu hạn, và việc đếm được quy về đếm các đại diện thu gọn trong miền cơ bản $\mathcal{F}$ cùng với một hằng số trùng lặp hữu hạn. Xem \cite[\S5]{Cremona1999}.
+\end{corollary}
+
+\subsection{Liên hệ với 2-descent và khung bất biến số học}
+
+\begin{theorem}[Mã hoá các lớp 2-Selmer qua các dạng bậc bốn hai biến]\label{thm:selmer-encoding}
+Cho một đường cong elliptic $E$ trên $\mathbb{Q}$ với mô hình tối giản. Có một song ánh tự nhiên giữa:
+\begin{itemize}
+    \item các lớp trong nhóm $\mathrm{Sel}^{(2)}(E/\mathbb{Q})$,
+    \item và các $\SL_{2}(\mathbb{Z})$-quỹ đạo của các dạng bậc bốn hai biến hệ số nguyên $f$ có bất biến $(I(f),J(f))$ khớp với $(I,J)$ của $E$ theo quy ước $E\colon y^{2}=x^{3}-27 I x -27 J$, thỏa điều kiện giải được địa phương.
+\end{itemize}
+Hơn nữa, mỗi lớp hai–phủ $C\to E$ trong $\mathrm{Sel}^{(2)}$ tương ứng với một đường cong hyperelliptic $C\colon z^{2}=f(x,1)$ với $f$ như trên. Xem \cite{BhargavaShankarAnnals2015}.
+\begin{proof}[Ý tưởng]
+Đi từ dãy Kummer và mô tả đồng điều (trong một cơ sở thích hợp)  
+\[H^{1}(\mathbb{Q},E[2])\cong \mathbb{Q}^{\times}/(\mathbb{Q}^{\times})^{2}\times\mathbb{Q}^{\times}/(\mathbb{Q}^{\times})^{2}\] đến các không gian đồng luân của các phủ bậc hai, rồi dùng quỹ đạo của $\SL_{2}(\mathbb{Z})$ trên $\operatorname{Sym}^{4}$ để mã hoá dữ liệu hình học của $C\to \mathbb{P}^{1}$. Điều kiện Selmer chính là giải được địa phương của $C$, tương đương với điều kiện địa phương của $f$. Xem cấu trúc chi tiết và chứng minh đầy đủ trong \cite{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{theorem}
+
+\begin{proposition}[Đếm trung bình kích thước nhóm 2-Selmer qua quỹ đạo]\label{prop:avg-2-selmer}
+Khi sắp xếp các đường cong elliptic theo độ cao ngây thơ (hoặc tương đương, sắp xếp các bậc bốn hai biến theo $H(f)$), số lượng đại diện đã giảm với điều kiện địa phương tương thích có mật độ trung bình bằng với kích thước trung bình của $\mathrm{Sel}^{(2)}(E/\mathbb{Q})$. Từ đó suy ra $\operatorname{Avg}|\mathrm{Sel}^{(2)}|\;=\;3$ và do đó hạng trung bình bị chặn bởi $3-1=2$ trên trường hợp 2-Selmer; kết hợp tinh tế hơn cho ra cận $1.5$ như trong \cite{BhargavaShankarAnnals2015}.
+\begin{proof}[Phác thảo]
+Ba thành phần chính: 
+\begin{enumerate}
+    \item Tham số hoá các lớp 2-Selmer bởi quỹ đạo nguyên có bất biến $(I,J)$ cố định.
+    \item Lý thuyết thu gọn của \cite{Cremona1999} để có miền cơ bản và thuật toán đếm theo độ cao.
+    \item Kỹ thuật hình học của số và sàng hình học để ước lượng mật độ các điều kiện địa phương.
+\end{enumerate}
+Ghép ba khối này cho ra công thức trung bình. Xem \cite{BhargavaShankarAnnals2015,BhargavaGrossAIT2012}.
+\end{proof}
+\end{proposition}
+
+\subsection{Động lực và kết nối}
+
+\paragraph{Động lực.}
+Các bất biến $I$, $J$ và biệt thức $\Delta$ cung cấp một tham số hoá không suy biến dưới $\SL_{2}(\mathbb{Z})$ cho các dạng bậc bốn hai biến, cho phép ta \emph{mã hoá} thông tin 2-descent của đường cong elliptic theo dữ liệu quỹ đạo nguyên. Lý thuyết thu gọn của Cremona đảm bảo việc \emph{đếm hiệu quả} theo độ cao, đây là chìa khóa cho các trung bình thống kê.
+
+\paragraph{Kết nối.}
+Các kết quả ở trên đặt nền móng trực tiếp cho Phần~3: ta sẽ trình bày khuôn khổ đếm quỹ đạo nguyên có bất biến bị chặn và điều kiện địa phương, rồi suy ra các con số trung bình cho nhóm 2-Selmer và ba–Selmer theo Bhargava–Shankar \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013}, trong ngôn ngữ thống nhất của lý thuyết bất biến số học \cite{BhargavaGrossAIT2012}.

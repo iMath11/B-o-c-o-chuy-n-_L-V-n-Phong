@@ -1,0 +1,542 @@
+\chapter{Các kết quả nổi bật của AIT}
+\section{Cách đếm của Bhargava đối với những trường bậc bốn}
+
+\subsection{Tham số hoá và không gian biểu diễn cho vành bậc bốn}
+
+\begin{definition}[Vành bậc bốn, trường bậc bốn, maximal order]\label{def:quartic-ring-field}
+Một \emph{vành bậc bốn} là một vành giao hoán với đơn vị, tự do hữu hạn sinh như một $\mathbb{Z}$–môđun, có hạng bốn.  
+Một \emph{trường bậc bốn} là một trường số có bậc mở rộng bằng bốn trên $\mathbb{Q}$.  
+Mỗi trường bậc bốn $K$ có một \emph{maximal order} $\mathcal{O}_{K}$ là vành toàn phương của $K$, và mọi quartic order trong $K$ là một vành con với cùng phần tử đơn vị của $\mathcal{O}_{K}$.  
+\end{definition}
+
+\begin{theorem}[Tham số hoá Bhargava cho các vành bậc bốn]\label{thm:bhargava-param}
+Có một song ánh tự nhiên giữa
+\[
+\GL_{2}(\mathbb{Z})\times \SL_{3}(\mathbb{Z})\text{-orbits trên cặp dạng bậc hai }(A,B)\text{ đối xứng }3\times 3\text{ nguyên}
+\]
+và các vành bậc bốn với dữ liệu cubic resolvent tương ứng.  
+Biệt thức của vành bậc bốn (và của trường nếu là maximal order) bằng một đa thức bất biến của cặp $(A,B)$ và không đổi trên mỗi quỹ đạo.  
+Hơn nữa, điều kiện \emph{tối đại} (maximality) và \emph{không suy biến} có thể được mô tả hoàn toàn bằng các điều kiện địa phương trên cặp $(A,B)$.  
+Xem \cite{BhargavaAnnals2005}.
+\end{theorem}
+
+\begin{proof}[Ý tưởng chứng minh]
+Bhargava xây dựng một đối ngẫu hình học giữa cấu trúc nhân của một vành bậc bốn và các bất biến của tác động $\GL_{2}\times \SL_{3}$ trên không gian $\mathbb{Z}^{2}\otimes \operatorname{Sym}^{2}(\mathbb{Z}^{3})$ gồm các cặp $(A,B)$ của các dạng bậc hai đối xứng.  
+Các toạ độ của phép nhân trong vành được biểu diễn bằng các đa thức bất biến trong hệ số của $(A,B)$.  
+Khía cạnh “cubic resolvent” xuất hiện khi xét định thức tuyến tính $\det(A x - B y)$, cho một binary cubic form, có biệt thức trùng với biệt thức của vành bậc bốn.  
+Điều kiện tối đại và không suy biến được kiểm soát bằng các tiêu chuẩn địa phương theo các số nguyên tố, được diễn đạt bằng những ràng buộc modulo $p$ trên cặp $(A,B)$.  
+Chi tiết đầy đủ xem \cite{BhargavaAnnals2005}.
+\end{proof}
+
+\subsection{Đếm theo biệt thức và kỹ thuật \emph{hình học của số} kết hợp \emph{sàng hình học}}
+
+\begin{definition}[Hàm đếm các vành bậc bốn và trường bậc bốn theo biệt thức]\label{def:counting-functions}
+Kí hiệu
+\[
+N^{\mathrm{ring}}_{4}(X)
+=\#\{\text{các vành bậc bốn } R: |\operatorname{Disc}(R)|\le X\},
+\]
+\[
+N^{\mathrm{field}}_{4}(X)
+=\#\{\text{trường bậc bốn } K: |\operatorname{Disc}(K)|\le X\}.
+\]
+Khi đếm theo nhóm Galois (với phần mở rộng Galois hoá của $K$), viết $N^{\mathrm{field}}_{4,G}(X)$ cho số trường bậc bốn có nhóm Galois bằng $G\in\{S_{4},D_{4},V_{4},C_{4}\}$.  
+\end{definition}
+
+\begin{theorem}[Kết quả đếm chính của Bhargava]\label{thm:bhargava-main-count}
+Tồn tại các hằng số dương $c_{\mathrm{ring}}$ và $c_{G}$ (được cho bởi tích Euler của các mật độ địa phương) sao cho
+\[
+N^{\mathrm{ring}}_{4}(X)\;=\;c_{\mathrm{ring}}\,X\;+\;O\!\left(X^{\theta}\right),
+\qquad
+N^{\mathrm{field}}_{4,G}(X)\;=\;c_{G}\,X\;+\;O\!\left(X^{\theta}\right),
+\]
+với một số mũ $\theta<1$.  
+Đặc biệt, mỗi kiểu nhóm Galois $G\in\{S_{4},D_{4},V_{4},C_{4}\}$ xuất hiện với mật độ dương được cho bởi $c_{G}$.  
+Xem \cite{BhargavaAnnals2005}.  
+\end{theorem}
+
+\begin{proof}[Phác thảo chứng minh]
+Bước thứ nhất là đưa bài toán đếm về bài toán đếm quỹ đạo nguyên của tác động $\GL_{2}(\mathbb{Z})\times \SL_{3}(\mathbb{Z})$ trong một miền cơ bản đối với cấu trúc mạng $\mathbb{Z}^{2}\otimes \operatorname{Sym}^{2}(\mathbb{Z}^{3})$, bằng kỹ thuật \emph{hình học của số} (điểm mạng trong khối đo).  
+
+Bước thứ hai là áp đặt điều kiện “tối đại” và “không suy biến” bằng một \emph{sàng hình học} địa phương–toàn cục: vì tính tối đại là một điều kiện modulo $p$ cho từng số nguyên tố $p$, nên ta có thể loại trừ các cặp $(A,B)$ “không tối đại” bằng một sàng theo $p$, đồng thời kiểm soát sai số bằng các đánh giá thể tích.  
+
+Bước thứ ba là phân tách theo kiểu nhóm Galois bằng cách đối sánh cấu hình địa phương–toàn cục của cubic resolvent (và các điều kiện bất biến) với từng lớp $G$, từ đó cho ra các hằng số $c_{G}$ dưới dạng tích Euler của các mật độ địa phương.  
+
+Từng bước đều có ước lượng sai số chuẩn cho số điểm mạng trong vùng đo bị cắt bởi các điều kiện modulo $p$, nhờ đó thu được một mũ $\theta<1$.  
+Xem \cite{BhargavaAnnals2005} để biết công thức chi tiết của các mật độ địa phương và cách ghép chúng thành hằng số toàn cục.
+\end{proof}
+
+\begin{proposition}[Ý nghĩa của \emph{sàng hình học} và mật độ]\label{prop:geometric-sieve-density}
+Trong khung tham số hoá bằng $(A,B)$, hai việc “tối đại hoá” và “cố định cấu hình địa phương” đều tương đương với một tập hữu hạn các ràng buộc modulo $p$ với mật độ địa phương cụ thể.  
+\emph{sàng hình học} cho phép:
+\begin{enumerate}
+    \item loại trừ các cặp $(A,B)$ có các ràng buộc “xấu” modulo $p$ bằng một sàng độc lập theo $p$, 
+    \item giữ lại chính xác mật độ địa phương “tốt” ở mỗi $p$, 
+\end{enumerate}
+từ đó tổng hợp thành mật độ toàn cục dưới dạng tích Euler.  
+Do các mật độ địa phương được cho bởi các tập con bán–di–đại số trên không gian còn lại sau khi chia bởi tác động, việc đếm điểm mạng trong các miền cơ bản chịu kiểm soát thể tích tinh vi, dẫn tới hằng số chính xác và sai số bậc thấp hơn.  
+Xem \cite{BhargavaAnnals2005}.
+\end{proposition}
+
+\subsection{Hệ quả về phân bố nhóm Galois và “đa số kiểu $S_{4}$”}
+
+\begin{theorem}[Mật độ dương cho mỗi kiểu nhóm Galois]\label{thm:positive-density-galois}
+Với mỗi $G\in\{S_{4},D_{4},V_{4},C_{4}\}$, tồn tại và dương hằng số $c_{G}$ sao cho
+\[
+\lim_{X\to\infty}\frac{N^{\mathrm{field}}_{4,G}(X)}{X}\;=\;c_{G}.
+\]
+Đặc biệt, các trường bậc bốn có nhóm Galois $S_{4}$ chiếm một tỉ lệ dương (và theo các công thức mật độ của \cite{BhargavaAnnals2005}, là lớn nhất trong bốn kiểu).  
+\end{theorem}
+
+\begin{proof}[Bình luận]
+Chứng minh là hệ quả trực tiếp của Định lý~\ref{thm:bhargava-main-count} khi phân tách đếm theo điều kiện địa phương đặc trưng cho từng lớp nhóm Galois; mỗi lớp tương ứng với một tập điều kiện modulo $p$ có mật độ địa phương cụ thể không đồng nhất bằng không, do đó tích Euler là dương.  
+Các hằng số $c_{G}$ được viết tường minh bằng tích Euler trong \cite{BhargavaAnnals2005}.  
+\end{proof}
+
+\subsection{Ý nghĩa và kết nối với lý thuyết bất biến số học và hai–Selmer}
+
+\begin{proposition}[Ý nghĩa nền tảng cho đếm quỹ đạo bất biến bị chặn]\label{prop:foundation-bounded-invariants}
+Phương pháp của \cite{BhargavaAnnals2005} thiết lập một lộ trình tổng quát:
+\begin{enumerate}
+    \item \emph{Tham số hoá quỹ đạo nguyên} của một biểu diễn tuyến tính của nhóm đại số (ở đây là $\GL_{2}\times \SL_{3}$),
+    \item \emph{Tách điều kiện địa phương} bằng mật độ modulo $p$ và áp dụng \emph{sàng hình học},
+    \item \emph{Đếm theo độ lớn của bất biến} (ở đây là biệt thức) để thu được hằng số trung bình.
+\end{enumerate}
+Khuôn mẫu này là tiền đề cho việc đếm quỹ đạo có bất biến bị chặn trong \cite{BhargavaShankarAnnals2015}, nơi dạng bậc bốn hai biến được dùng để mã hoá các lớp hai–Selmer; các điều kiện địa phương của Selmer trở thành các ràng buộc modulo $p$ trên quỹ đạo, và kỹ thuật sàng hình học cho phép tính kích thước trung bình của nhóm hai–Selmer.  
+Xem thêm khung \emph{lý thuyết bất biến số học} trong \cite{BhargavaGrossAIT2012}.
+\end{proposition}
+
+\paragraph{Động lực.}
+Kết quả đếm discriminant của \cite{BhargavaAnnals2005} chứng minh rằng các kỹ thuật \emph{hình học của số} và \emph{sàng hình học} có thể xử lý hiệu quả các bài toán đếm cấu trúc số học khi đã có một tham số hoá quỹ đạo tuyến tính tốt. Đây chính là “cỗ máy” sẽ vận hành trong bài toán đếm các lớp hai–Selmer qua dạng bậc bốn hai biến.
+
+\paragraph{Kết nối.}
+Phần tiếp theo (Mục~3.2) sẽ áp dụng khuôn mẫu trên cho biểu diễn $\GL_{2}(\mathbb{Z})$ trên $\operatorname{Sym}^{4}(\mathbb{Z}^{2})$, với bất biến $(I,J)$ và biệt thức $\Delta=4 I^{3}-J^{2}$, để thu được kích thước trung bình của nhóm hai–Selmer và hệ quả về cận trên của hạng trung bình các đường cong elliptic.
+
+\section{Bhargava--Shankar: cỡ trung bình của nhóm 2--Selmer}
+
+\subsection{Định lý chính và hệ quả đối với hạng trung bình}
+
+\begin{definition}[Nhóm $2$--Selmer và ký hiệu trung bình]\label{def:selmer-avg}
+Với một đường cong elliptic $E$ trên $\mathbb{Q}$, kí hiệu $\mathrm{Sel}^{(2)}(E/\mathbb{Q})$ là nhóm $2$--Selmer của $E$ (xem Mục~2.2).  
+Khi sắp xếp các đường cong elliptic theo độ cao ngây thơ $H(E_{A,B})=\max(4|A|^{3},\,27B^{2})$, \emph{kích thước trung bình} của một hàm số $F(E)$ được hiểu là
+\[
+\lim_{X\to\infty}
+\frac{\displaystyle \sum_{H(E)\le X} F(E)}
+     {\displaystyle \#\{E:\ H(E)\le X\}},
+\]
+nếu giới hạn tồn tại.
+\end{definition}
+
+\begin{theorem}[Bhargava--Shankar: kích thước trung bình của nhóm $2$--Selmer]\label{thm:avg-2-selmer}
+Khi sắp xếp các đường cong elliptic $E/\mathbb{Q}$ theo độ cao ngây thơ, kích thước trung bình của nhóm $2$--Selmer bằng ba:
+\[
+\lim_{X\to\infty}
+\frac{\displaystyle \sum_{H(E)\le X} \#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})}
+     {\displaystyle \#\{E:\ H(E)\le X\}}
+\;=\;3.
+\]
+Hệ quả, hạng Mordell--Weil trung bình thoả mãn
+\[
+\overline{\mathrm{rank}}(E/\mathbb{Q})
+\;\le\;
+\frac{1}{2}\,\log_{2}\!\bigl(3\bigr)
+\;+\;\text{hiệu chỉnh torsion}
+\;\le\;1.5,
+\]
+với bất đẳng thức cuối cùng theo cách đánh giá chuẩn trong \cite{BhargavaShankarAnnals2015}.  
+Xem \cite[Theorem~1, Theorem~2]{BhargavaShankarAnnals2015}.
+\end{theorem}
+
+\begin{proof}[Ý tưởng chứng minh và suy ra cận hạng]
+Định lý là hệ quả của một tham số hóa bằng quỹ đạo nguyên của các dạng nhị bậc bốn, kết hợp với kỹ thuật \emph{hình học của số}, sàng hình học và lý thuyết giảm để đếm các quỹ đạo có bất biến bị chặn và thoả mãn điều kiện địa phương.  
+Cận đối với hạng xuất phát từ dãy khớp ngắn
+\[
+0\longrightarrow \frac{E(\mathbb{Q})}{2E(\mathbb{Q})}
+\longrightarrow \mathrm{Sel}^{(2)}(E/\mathbb{Q})\longrightarrow \Sha(E/\mathbb{Q})[2]\longrightarrow 0
+\]
+(Mục~2.2), suy ra
+\(\mathrm{rank}\,E(\mathbb{Q})\le \dim_{\mathbb{F}_{2}}\mathrm{Sel}^{(2)}(E/\mathbb{Q})-\dim_{\mathbb{F}_{2}}E(\mathbb{Q})[2]\)  
+và do đó trung bình của số chiều \(2\)–Selmer kiểm soát trung bình của hạng.  
+Các bước lượng hóa chi tiết nằm trong \cite{BhargavaShankarAnnals2015}.
+\end{proof}
+
+\subsection{Đếm quỹ đạo của nhóm tuyến tính đại số $\GL_{2}(\mathbb{Z})$ trên $\operatorname{Sym}^{4}(\mathbb{Z}^{2})$}
+
+\begin{definition}[Không gian dạng nhị bậc bốn và bất biến]\label{def:quartic-setup}
+Đặt $V=\operatorname{Sym}^{4}(\mathbb{Z}^{2})$ là không gian của các dạng bậc bốn hai biến
+\[
+f(x,y)=a x^{4}+b x^{3}y+c x^{2}y^{2}+d x y^{3}+e y^{4},\quad a,b,c,d,e\in\mathbb{Z}.
+\]
+Nhóm $\GL_{2}(\mathbb{Z})$ tác động lên $V$ bởi phép đổi biến $(x,y)\mapsto (\alpha x+\gamma y,\beta x+\delta y)$ với
+\(g=\begin{pmatrix}\alpha & \beta\\ \gamma & \delta\end{pmatrix}\in \GL_{2}(\mathbb{Z})\).  
+Các bất biến cổ điển \(I(f),J(f)\) và biệt thức \(\Delta(f)=4\,I(f)^{3}-J(f)^{2}\) như trong Mục~2.3, và độ cao theo bất biến là \(H(f)=\max\{|I(f)|^{3},J(f)^{2}\}\) \cite{Cremona1999,BhargavaShankarAnnals2015}.
+\end{definition}
+
+\begin{proposition}[Miền cơ bản đã giảm và đếm theo độ cao]\label{prop:fundamental-region}
+Tồn tại một miền cơ bản đã giảm \(\mathcal{F}\subset V\) cho tác động của \(\SL_{2}(\mathbb{Z})\) sao cho:
+\begin{enumerate}
+    \item Mỗi quỹ đạo \(\SL_{2}(\mathbb{Z})\cdot f\) có hữu hạn nhiều đại diện trong \(\mathcal{F}\).
+    \item Số lượng đại diện đã giảm \(f^{\ast}\in\mathcal{F}\) thoả mãn \(H(f^{\ast})\le X\) là hữu hạn và có ước lượng thể tích chuẩn khi \(X\to\infty\).
+    \item Các điều kiện địa phương modulo \(p\) (giải được địa phương, không suy biến, loại trừ các ngoại lệ) cắt ra các khối con có mật độ địa phương chính xác và có thể sàng được theo \(p\).
+\end{enumerate}
+Xem \cite[\S3--\S5]{Cremona1999} và khung áp dụng trong \cite{BhargavaShankarAnnals2015}.
+\begin{proof}[Phác thảo]
+Theo \cite{Cremona1999}, kỹ thuật lý thuyết giảm đối với các dạng nhị bậc bốn xây dựng một thuật toán đưa mọi \(f\) về đại diện đã giảm trong \(\mathcal{F}\), đồng thời kiểm soát \(H(f)\).  
+Việc đếm số điểm mạng trong \(\mathcal{F}\cap\{H\le X\}\) dùng \emph{hình học của số}.  
+Các điều kiện modulo \(p\) được đưa vào bằng \emph{sàng hình học}, cho phép giữ mật độ địa phương chính xác và ước lượng sai số.  
+Khuôn mẫu này được cài đặt trong \cite{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{proposition}
+
+\subsection{Từ quỹ đạo đến phần tử Selmer: các lớp đối đồng điều còn sót lại}
+
+\begin{definition}[Phủ hai bậc và véc–tơ không suy biến]\label{def:2-cover}
+Với \(f\in V\) không suy biến \((\Delta(f)\neq 0)\), đặt đường cong hyperelliptic bậc hai
+\[
+C_{f}\colon z^{2}=f(x,1).
+\]
+Khi áp dụng quy ước chuẩn \(E_{f}\colon y^{2}=x^{3}-27 I(f) x-27 J(f)\) (Mục~2.3), có một phủ bậc hai \(C_{f}\to E_{f}\).  
+Các lớp đẳng cấu của các phủ như vậy tương ứng với các lớp \(H^{1}(\mathbb{Q},E_{f}[2])\) qua lý thuyết xoắn (torsor) của không gian đồng luân bậc một.  
+Xem \cite[Chương~X,~\S4]{Silverman2009} và \cite{BhargavaShankarAnnals2015}.
+\end{definition}
+
+\begin{lemma}[Ánh xạ từ quỹ đạo vào đối đồng điều Galois]\label{lem:orbit-to-h1}
+Có một ánh xạ tự nhiên
+\[
+\Phi\colon \GL_{2}(\mathbb{Z})\backslash V(\mathbb{Z})_{\Delta\neq 0}\longrightarrow \bigsqcup_{E/\mathbb{Q}} H^{1}(\mathbb{Q},E[2]),
+\]
+gửi quỹ đạo của \(f\) tới lớp đồng điều \([C_{f}\to E_{f}]\), với \(I(f),J(f)\) cố định \(E_{f}\).  
+Ánh xạ này tương thích với điều kiện địa phương: \(\Phi(f)\) là lớp Selmer nếu và chỉ nếu \(C_{f}(\mathbb{Q}_{v})\neq\varnothing\) với mọi chốn \(v\).  
+\begin{proof}
+Khung đối đồng điều Kummer cho \(p=2\) cho một phân lớp các phủ bậc hai \(C\to E\) bởi các lớp \(H^{1}(\mathbb{Q},E[2])\).  
+Xây dựng \(C_{f}\) từ \(f\) và đối chiếu \((I(f),J(f))\) với \(E_{f}\); việc thay đổi biến bởi \(\GL_{2}(\mathbb{Z})\) không làm đổi lớp isomorphism của phủ.  
+Điều kiện Selmer là giải được địa phương của \(C_{f}\), đúng bằng điều kiện địa phương của ảnh Kummer.  
+Chi tiết xem \cite[\S2--\S3]{BhargavaShankarAnnals2015} và lược đồ địa phương–toàn cục trong \cite[\S3]{Poonen2015}.
+\end{proof}
+\end{lemma}
+
+\begin{proposition}[Song ánh sau khi chuẩn hoá]\label{prop:bijection-after-normalization}
+Sau khi cố định cặp bất biến \((I,J)\) và xét các quỹ đạo nguyên của \(f\) thoả mãn \(I(f)=I\), \(J(f)=J\) cùng điều kiện địa phương giải được, ánh xạ \(\Phi\) của Lemma~\ref{lem:orbit-to-h1} thiết lập một song ánh giữa:
+\begin{itemize}
+    \item các lớp trong \(\mathrm{Sel}^{(2)}(E/\mathbb{Q})\) với \(E\colon y^{2}=x^{3}-27 I x-27 J\),
+    \item và các quỹ đạo \(\GL_{2}(\mathbb{Z})\) của \(f\in V(\mathbb{Z})\) thoả mãn các điều kiện trên.
+\end{itemize}
+\begin{proof}
+Tính đầy đủ và đơn trị đi theo hai chiều của xây dựng: từ lớp Selmer, dựng phủ bậc hai \(C\to E\), rồi gắn \(C\) với một phương trình \(z^{2}=f(x,1)\) với \(f\) nguyên; hai phủ đẳng cấu cho các \(f\) nằm cùng một quỹ đạo.  
+Ngược lại, từ \(f\) thu được lớp phủ \(C_{f}\to E_{f}\), và điều kiện Selmer là giải được địa phương.  
+Xem \cite[\S2--\S3]{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{proposition}
+
+\begin{corollary}[Công thức đếm Selmer qua đếm quỹ đạo]\label{cor:count-selmer-via-orbits}
+Với mỗi \(X>0\),
+\[
+\sum_{H(E)\le X}\#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})
+\;=\;
+\#\left\{\text{quỹ đạo }\GL_{2}(\mathbb{Z})\text{ của }f\in V(\mathbb{Z})\ \middle|\ H(f)\le X,\ \text{điều kiện địa phương}\right\},
+\]
+đếm với trọng số nghịch đảo của nhóm tự đẳng cấu thích hợp như trong \cite{BhargavaShankarAnnals2015}.  
+\end{corollary}
+
+\subsection{Kỹ thuật đếm: hình học của số và sàng hình học}
+
+\begin{theorem}[Đếm quỹ đạo có bất biến bị chặn]\label{thm:count-orbits-bounded-inv}
+Tồn tại một hằng số \(c>0\) và một số mũ \(\theta<1\) sao cho
+\[
+\#\left\{\GL_{2}(\mathbb{Z})\text{--quỹ đạo } f\in V(\mathbb{Z})\ \middle|\ H(f)\le X,\ \text{điều kiện địa phương}\right\}
+\;=\; c\,X \;+\; O\!\left(X^{\theta}\right).
+\]
+Các điều kiện địa phương (giải được tại mọi chốn) được thực hiện bằng một sàng theo số nguyên tố và cho ra hằng số \(c\) dưới dạng tích Euler của các mật độ địa phương.  
+Xem \cite[\S3--\S4]{BhargavaShankarAnnals2015} và phương pháp miền cơ bản trong \cite{Cremona1999}.
+\begin{proof}[Phác thảo]
+Đầu tiên, dùng miền cơ bản đã giảm \(\mathcal{F}\) và ước lượng thể tích để đếm số điểm mạng với \(H\le X\) (thành phần chính \(cX\)).  
+Thứ hai, áp đặt các điều kiện modulo \(p\) để mã hóa giải được địa phương của \(C_{f}\) và loại trừ suy biến; áp dụng \emph{sàng hình học} để ghi nhận chính xác mật độ địa phương ở mỗi \(p\) và kiểm soát sai số.  
+Ghép các chỗ cho tích Euler; sai số toàn cục thu được một mũ \(\theta<1\).  
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Suy ra kích thước trung bình bằng ba]\label{thm:avg-equals-3}
+Ghép Hệ quả~\ref{cor:count-selmer-via-orbits} với Định lý~\ref{thm:count-orbits-bounded-inv} cho ta
+\[
+\lim_{X\to\infty}
+\frac{\displaystyle \sum_{H(E)\le X} \#\,\mathrm{Sel}^{(2)}(E/\mathbb{Q})}
+     {\displaystyle \#\{E:\ H(E)\le X\}}
+\;=\;3.
+\]
+Xem \cite[Theorem~1]{BhargavaShankarAnnals2015}.
+\begin{proof}[Cơ chế]
+Đếm phía phải của Hệ quả~\ref{cor:count-selmer-via-orbits} cho ra một hằng số chính tỉ lệ \(X\), trong khi số lượng đường cong \(E\) với \(H(E)\le X\) cũng tỉ lệ \(X\).  
+Hệ số tỉ lệ chính là \(3\), đến từ phép chuẩn hoá quỹ đạo và tính toán mật độ địa phương của các điều kiện Selmer (bao gồm phần tử đồng nhất).  
+Chi tiết về hằng số và cân bằng trọng số xem \cite[\S4]{BhargavaShankarAnnals2015}.
+\end{proof}
+\end{theorem}
+
+\subsection{Động lực, ý nghĩa và kết nối}
+
+\paragraph{Động lực.}
+Kết quả kích thước trung bình của nhóm \(2\)–Selmer bằng ba là bước đầu tiên có hiệu lực trong hướng tiếp cận thống kê tới giả thuyết Birch–Swinnerton–Dyer: nó cung cấp một cận trên cho hạng trung bình khi sắp xếp theo độ cao, qua dãy Kummer và đơn ánh \(E(\mathbb{Q})/2E(\mathbb{Q})\hookrightarrow \mathrm{Sel}^{(2)}\) (Mục~2.2).
+
+\paragraph{Ý nghĩa.}
+Đây là một cột mốc mở đầu của \emph{thống kê số học} đối với các đường cong elliptic: đưa các công cụ của lý thuyết bất biến số học và \emph{hình học của số} vào bài toán Selmer, cho một định lượng trung bình sắc nét trên một họ lớn.
+
+\paragraph{Kết nối.}
+Khuôn mẫu ở đây tổng quát hóa sang nhóm \(3\)–Selmer thông qua dạng tam bậc ba biến và tác động của \(\SL_{3}(\mathbb{Z})\), dẫn tới kích thước trung bình bằng bốn trong \cite{BhargavaShankarTernaryCubic2013}.  
+Phần tiếp theo sẽ trình bày kết quả này và chỉ ra cách các điều kiện địa phương–toàn cục được phiên dịch qua bất biến của dạng bậc ba ba biến trong \emph{lý thuyết bất biến số học} \cite{BhargavaGrossAIT2012}.
+
+\section{Bhargava--Shankar: cỡ trung bình của nhóm 3--Selmer}
+
+\subsection{Định lý chính và hệ quả đối với hạng trung bình}
+
+\begin{definition}[Nhóm 3--Selmer và ký hiệu trung bình]\label{def:selmer3-avg}
+Với một đường cong elliptic $E$ trên $\mathbb{Q}$, kí hiệu $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ là nhóm $3$--Selmer của $E$ (xem Mục~2.2).  
+Sắp xếp các đường cong elliptic theo độ cao ngây thơ $H(E)=\max(4|A|^{3},27B^{2})$ đối với mô hình Weierstrass $y^{2}=x^{3}+A x+B$.  
+Kí hiệu
+\[
+\operatorname{Avg}\bigl(F(E)\bigr)\;=\;\lim_{X\to\infty}
+\frac{\displaystyle \sum_{H(E)\le X} F(E)}
+     {\displaystyle \#\{E:\ H(E)\le X\}},
+\]
+nếu giới hạn tồn tại.
+\end{definition}
+
+\begin{theorem}[Bhargava--Shankar: kích thước trung bình của nhóm 3--Selmer]\label{thm:avg-3-selmer}
+Khi sắp xếp các đường cong elliptic $E/\mathbb{Q}$ theo độ cao ngây thơ, kích thước trung bình của nhóm $3$--Selmer bằng bốn:
+\[
+\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(3)}(E/\mathbb{Q})\right)\;=\;4.
+\]
+Do $E(\mathbb{Q})/3E(\mathbb{Q})$ đơn ánh vào $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ (Mục~2.2), suy ra
+\[
+\overline{\operatorname{rank}}(E/\mathbb{Q})
+\;\le\;
+\operatorname{Avg}\!\left(\dim_{\mathbb{F}_{3}}\mathrm{Sel}^{(3)}(E/\mathbb{Q})\right)
+\;\le\;\log_{3}\!\left(\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(3)}(E/\mathbb{Q})\right)\right)
+\;=\;\log_{3}(4)\approx 1.262.
+\]
+Xem \cite[Theorem~1]{BhargavaShankarTernaryCubic2013}.
+\begin{proof}[Ý tưởng]
+Bất đẳng thức đầu tiên là hệ quả của dãy khớp ngắn Kummer trong Mục~2.2.  
+Bất đẳng thức thứ hai dùng tính lồi lõm của logarit: với mọi số nguyên không âm $n$, $\#\,\mathrm{Sel}^{(3)}=3^{n}$ (bỏ qua phần tử tử số hữu hạn) nên \(\dim_{\mathbb{F}_{3}}=n=\log_{3}\!\left(\#\,\mathrm{Sel}^{(3)}\right)\); do $\log$ là hàm lồi lõm, \(\operatorname{Avg}(n)\le \log_{3}\!\left(\operatorname{Avg}\!\left(3^{n}\right)\right)\).  
+Kết quả $\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(3)}\right)=4$ là nội dung chính của \cite{BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{theorem}
+
+\subsection{Dạng bậc ba ba biến và tác động của $\SL_{3}(\mathbb{Z})$}
+
+\begin{definition}[Dạng bậc ba ba biến, tác động của $\SL_{3}(\mathbb{Z})$]\label{def:ternary-cubic}
+Một \emph{dạng bậc ba ba biến} là một đa thức thuần nhất bậc ba trong ba biến
+\[
+f(x,y,z)\;=\;\sum_{i+j+k=3} c_{i j k}\,x^{i}y^{j}z^{k},\qquad c_{i j k}\in\mathbb{Z}.
+\]
+Tập các dạng như vậy là một mạng $\mathbb{Z}$--môđun hạng mười \(\operatorname{Sym}^{3}(\mathbb{Z}^{3})\).  
+Nhóm $\SL_{3}(\mathbb{Z})$ tác động lên không gian này bởi đổi biến tuyến tính \((x,y,z)\mapsto (x,y,z)\,g\) với \(g\in \SL_{3}(\mathbb{Z})\).
+\end{definition}
+
+\begin{definition}[Bất biến cổ điển $I(f)$, $J(f)$ và biệt thức]\label{def:IJ-ternary}
+Có hai bất biến cổ điển \(I(f)\) và \(J(f)\) của một dạng bậc ba ba biến \(f\), có bậc lần lượt là bốn và sáu (với công thức tường minh bằng các biểu thức đa tuyến trong hệ số \(c_{i j k}\)).  
+Định nghĩa biệt thức bởi
+\[
+\Delta(f)\;=\;\frac{4\,I(f)^{3}-J(f)^{2}}{27}.
+\]
+Dưới tác động $\SL_{3}$, các bất biến \(I\), \(J\), \(\Delta\) là bất biến tuyệt đối; dưới $\GL_{3}$, chúng biến đổi theo quy luật của trọng số thích hợp.  
+Xem khung lý thuyết trong \cite[\S2]{BhargavaShankarTernaryCubic2013} và \cite{BhargavaGrossAIT2012}.
+\end{definition}
+
+\begin{proposition}[Tính hình học của biệt thức]\label{prop:disc-ternary-geom}
+Ta có $\Delta(f)=0$ nếu và chỉ nếu đường cong phẳng bậc ba $C_{f}\subset\mathbb{P}^{2}$ cho bởi $f=0$ có điểm kỳ dị.  
+Khi $\Delta(f)\neq 0$, $C_{f}$ là một đường elliptic phẳng, và chuẩn tắc $j$ của $C_{f}$ thoả mãn công thức \(j(C_{f})=1728\cdot\dfrac{4\,I(f)^{3}}{4 I(f)^{3}-J(f)^{2}}\).  
+\begin{proof}
+Đặc trưng kỳ dị qua đồng thời triệt tiêu của các đạo hàm riêng; điều này tương đương với biệt thức bằng không trong lý thuyết bất biến cổ điển.  
+Khi không kỳ dị, đường cong phẳng bậc ba là elliptic; công thức $j$ theo bất biến bậc bốn và bậc sáu là chuẩn cổ điển, tương thích với quy ước của \cite{BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{proposition}
+
+\subsection{Song ánh giữa quỹ đạo và lớp 3--Selmer qua đối đồng điều}
+
+\begin{definition}[Ba phủ và dữ liệu đối đồng điều]\label{def:3-cover}
+Với $E/\mathbb{Q}$, một \emph{ba phủ} (three–covering) của $E$ là một $E$--torsor $C$ cùng với một ánh xạ hữu tỷ $C\to E$ tương thích với phép nhân theo ba trên $E$.  
+Các lớp đẳng cấu của ba phủ được phân loại bởi $H^{1}(\mathbb{Q},E[3])$.  
+Xem \cite[Chương~X,~\S4]{Silverman2009}.
+\end{definition}
+
+\begin{lemma}(Ánh xạ từ quỹ đạo $\SL_{3}(\mathbb{Z})$ vào $H^{1}(\mathbb{Q},E[3])$)\label{lem:orbit-to-H1-3}
+Gắn với một $f\in \operatorname{Sym}^{3}(\mathbb{Z}^{3})$ không suy biến là đường cong phẳng $C_{f}\colon f=0$ trong $\mathbb{P}^{2}$.  
+Khi $C_{f}$ giải được địa phương ở mọi chốn, có một đường cong elliptic $E_{f}$ (lấy từ chuẩn tắc $j$ của $C_{f}$) và một lớp $[C_{f}\to E_{f}]\in H^{1}(\mathbb{Q},E_{f}[3])$.  
+Phép đổi biến bởi $\SL_{3}(\mathbb{Z})$ không làm đổi lớp này.  
+\begin{proof}
+Cấu trúc \(E\)–torsor của $C_{f}$ xuất hiện từ việc lựa chọn một điểm gốc trên $C_{f}$ sau khi mở rộng trường, và ánh xạ $C_{f}\to E_{f}$ tương ứng với phép nhân theo ba.  
+Tính bất biến dưới $\SL_{3}$ theo định nghĩa của bất biến \(I,J,\Delta\) và đặc trưng $j$.  
+Chi tiết xem \cite[\S2--\S3]{BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{lemma}
+
+\begin{proposition}[Mô tả lớp 3--Selmer bằng quỹ đạo ternary cubic]\label{prop:sel3-orbit-bijection}
+Cố định một đường cong elliptic $E$ với mô hình tối giản $y^{2}=x^{3}+A x+B$ và đặt $(I,J)=(-\tfrac{A}{27},-\tfrac{B}{27})$ theo quy ước chuẩn.  
+Khi đó, các lớp trong $\mathrm{Sel}^{(3)}(E/\mathbb{Q})$ tương ứng một–một với các quỹ đạo $\SL_{3}(\mathbb{Z})$ của các dạng bậc ba ba biến $f$ có bất biến $(I(f),J(f))=(I,J)$ và giải được địa phương ở mọi chốn.  
+Xem \cite[Theorem~12, \S2--\S3]{BhargavaShankarTernaryCubic2013}.
+\begin{proof}
+Một phần từ Lemma~\ref{lem:orbit-to-H1-3}.  
+Chiều ngược lại: từ một lớp trong $H^{1}(\mathbb{Q},E[3])$ thoả điều kiện Selmer, dựng một $E$--torsor có mô hình phẳng bậc ba; lựa chọn phương trình thuần nhất cho ta một $f$ nguyên và lớp quỹ đạo của nó.  
+Điều kiện Selmer tương đương với giải được địa phương của $C_{f}$.  
+\end{proof}
+\end{proposition}
+
+\subsection{Cơ chế đếm: hình học của số và sàng hình học trên $\SL_{3}(\mathbb{Z})$}
+
+\begin{theorem}[Đếm quỹ đạo ternary cubic có bất biến bị chặn]\label{thm:count-ternary}
+Tồn tại một miền cơ bản đã giảm $\mathcal{F}$ đối với tác động $\SL_{3}(\mathbb{Z})$ trên $\operatorname{Sym}^{3}(\mathbb{Z}^{3})$ sao cho số lượng đại diện đã giảm $f^{\ast}\in\mathcal{F}$ thoả mãn ràng buộc $|I(f^{\ast})|\le X^{2/3}$, $|J(f^{\ast})|\le X$ (tương đương với $|\Delta(f^{\ast})|\ll X^{2}$) và các điều kiện địa phương có dạng
+\[
+\#\{\text{quỹ đạo}\}\;=\;c\,X\;+\;O\!\left(X^{\theta}\right),\qquad \theta<1,
+\]
+với $c$ là tích Euler của các mật độ địa phương mã hóa điều kiện Selmer.  
+Xem \cite[\S2--\S4]{BhargavaShankarTernaryCubic2013}.
+\begin{proof}[Phác thảo]
+Tương tự Mục~3.2: bước miền cơ bản và ước lượng thể tích; bước sàng hình học áp đặt giải được địa phương modulo từng số nguyên tố; ghép mật độ địa phương thành tích Euler để thu được hằng số chính.  
+Sự khác biệt kỹ thuật nằm ở chiều của biểu diễn và dạng của các ràng buộc bất biến đối với $\SL_{3}$.  
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Kết luận kích thước trung bình bằng bốn]\label{thm:avg-3-equals-4}
+Ghép Proposition~\ref{prop:sel3-orbit-bijection} với Định lý~\ref{thm:count-ternary} ta thu được
+\[
+\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(3)}(E/\mathbb{Q})\right)\;=\;4.
+\]
+Xem \cite[Theorem~1]{BhargavaShankarTernaryCubic2013}.
+\begin{proof}
+Số lớp ba Selmer khi tổng trên các $E$ với độ cao bị chặn bằng số quỹ đạo ternary cubic có bất biến cố định và điều kiện địa phương, đếm trong miền cơ bản.  
+Hai lượng này đều tăng tuyến tính theo $X$, và tỷ số các hằng số chính bằng bốn theo tính toán mật độ địa phương trong \cite[\S4]{BhargavaShankarTernaryCubic2013}.
+\end{proof}
+\end{theorem}
+
+\subsection{Động lực, ý nghĩa và kết nối}
+
+\paragraph{Động lực.}
+Kết quả trung bình của nhóm $3$--Selmer mở rộng khung đếm quỹ đạo từ $\GL_{2}$ sang $\SL_{3}$, qua đó minh hoạ sức mạnh của \emph{lý thuyết bất biến số học} khi xử lý các lớp phủ bậc cao hơn.  
+Nó cung cấp một cận trên trung bình cho hạng Mordell--Weil thông qua dãy Kummer và phân tích lồi lõm như trong Định lý~\ref{thm:avg-3-selmer}.
+
+\paragraph{Ý nghĩa.}
+Đây là cột mốc quan trọng trong \emph{thống kê số học}: một họ rất lớn các đường cong elliptic có dữ liệu ba Selmer trung bình nhỏ và kiểm soát được, làm nền cho những bước tiếp theo về phân bố hạng và kích thước nhóm Selmer bậc cao.
+
+\paragraph{Kết nối.}
+Khung tham số hoá bằng bất biến \(I,J,\Delta\) của dạng bậc ba ba biến và kỹ thuật sàng hình học phù hợp hoàn toàn với bức tranh tổng quát của \emph{arithmetic invariant theory} trong \cite{BhargavaGrossAIT2012}.  
+Phần tiếp theo sẽ gắn các kết quả trung bình hai Selmer và ba Selmer vào bối cảnh chung, và chỉ ra cách các mật độ địa phương hợp nhất tạo thành các hằng số toàn cục trong khuôn khổ tiền–đồng dạng rộng hơn.
+
+\section{Các trực giác giải tích và đối đồng điều}
+
+\subsection{Định lý phân hoach và vai trò của nghiệm số}
+
+\begin{definition}[Nghiệm số của đường cong elliptic]\label{def:root-number}
+Với một đường cong elliptic $E/\mathbb{Q}$, \emph{nghiệm số} $w(E)$ là tích của các nghiệm số địa phương:
+\[
+w(E)\;=\;\prod_{v}w_{v}(E),
+\]
+trong đó mỗi $w_{v}(E)\in\{\pm 1\}$ là hệ số epsilon trong phương trình hàm của hàm $L$–chuỗi $L(E,s)$ tại chỗ $v$.  
+phương trình hàm có dạng
+\[
+\Lambda(E,s)\;=\;N^{s/2}(2\pi)^{-s}\Gamma(s)\,L(E,s)
+\;=\;w(E)\,\Lambda(E,2-s),
+\]
+với $N$ là conductor của $E$ và $w(E)\in\{\pm 1\}$.  
+Ký hiệu $w(E)=-1$ nghĩa là phương trình hàm có dấu đổi ngược, dự đoán bậc không lẻ của $L(E,s)$ tại $s=1$.  
+Xem \cite[Chương~X,~\S3]{Silverman2009}.
+\end{definition}
+
+\begin{theorem}[Giả thuyết phân hoạch -- Dokchitser \& Dokchitser]\label{thm:parity-conjecture}
+Giả thuyết phân hoach phát biểu rằng đối với mọi đường cong elliptic $E/\mathbb{Q}$, ta có
+\[
+(-1)^{\mathrm{rank}\,E(\mathbb{Q})}
+\;=\;
+w(E).
+\]
+Nói cách khác, phân hoạch (tính chẵn–lẻ) của hạng Mordell–Weil trùng với phân hoạch của bậc không của hàm $L(E,s)$ tại $s=1$.  
+Kết quả của Tim Dokchitser và Vladimir Dokchitser (2008) chứng minh giả thuyết phân hoach cho các trường hợp mở rộng tương đối rộng, đặc biệt là cho các đường cong elliptic có phân rã tốt (semistable) và hệ số ghép nối Weil–Deligne hữu hạn.
+Xem \cite[Theorem~1.4]{Dokchitser2008}.
+\end{theorem}
+
+\begin{proof}[Phác thảo chứng minh trong \cite{Dokchitser2008}]
+Các tác giả sử dụng cấu trúc đối đồng điều Galois của các biểu diễn $p$–adic gắn với $E$ thông qua mô–đun Tate
+\[
+T_{p}(E)\;=\;\varprojlim E[p^{n}],
+\]
+để định nghĩa một dạng cohomological của nghiệm số địa phương \(w_{v}(E)\) thông qua chỉ số Euler của biểu diễn $H^{1}(\mathbb{Q}_{v},T_{p}(E))$.  
+Khi kết hợp các công thức địa phương, phân hoạch toàn cục của hạng (số chiều của nhóm Mordell–Weil trên $\mathbb{Q}$) khớp với tích của các chỉ số Euler địa phương, chính là nghiệm số toàn cục \(w(E)\).  
+Đây là một biểu hiện sâu sắc của nguyên lý “global parity = product of local contributions” trong đối đồng điều Galois.  
+Chi tiết công thức xem \cite[\S3--\S5]{Dokchitser2008}.
+\end{proof}
+
+\begin{corollary}[Hệ quả đối đồng điều về phân hoạch của nhóm Selmer]\label{cor:selmer-parity}
+Giả sử giả thuyết phân hoạch đúng cho $E$. Khi đó
+\[
+(-1)^{\dim_{\mathbb{F}_{p}}\mathrm{Sel}^{(p)}(E/\mathbb{Q})}
+\;=\;
+w(E),
+\]
+đối với mọi số nguyên tố $p$ (đặc biệt $p=2,3$).  
+Điều này cho thấy phân hoạch của kích thước nhóm Selmer (và do đó phân hoạch của hạng) được xác định hoàn toàn bởi nghiệm số.  
+\begin{proof}
+Từ dãy khớp $0\to E(\mathbb{Q})/pE(\mathbb{Q})\to \mathrm{Sel}^{(p)}\to \Sha(E/\mathbb{Q})[p]\to 0$, lấy số chiều trên $\mathbb{F}_{p}$, và do $\Sha(E/\mathbb{Q})[p]$ dự đoán hữu hạn bậc chẵn, phân hoạch của nhóm Selmer và của $E(\mathbb{Q})/pE(\mathbb{Q})$ trùng nhau.  
+Do hạng quyết định phân hoạch của $E(\mathbb{Q})/pE(\mathbb{Q})$, kết hợp với Định lý~\ref{thm:parity-conjecture} suy ra công thức.  
+Xem \cite[\S2]{Poonen2015}.
+\end{proof}
+\end{corollary}
+
+\subsection{Phân tích kết nối giữa dữ liệu Selmer và giá trị $L(E,1)$}
+
+\begin{proposition}[Liên hệ giữa nhóm Selmer và giá trị $L(E,1)$]\label{prop:BSD-connection}
+Giả thuyết Birch--Swinnerton--Dyer tiên đoán rằng
+\[
+\operatorname{ord}_{s=1}L(E,s)
+\;=\;
+\mathrm{rank}\,E(\mathbb{Q}),
+\]
+và giá trị dẫn đầu tại $s=1$ được biểu diễn bởi
+\[
+\lim_{s\to1}\frac{L(E,s)}{(s-1)^{r}}
+\;=\;
+\frac{|\Sha(E/\mathbb{Q})|\cdot \Omega_{E}\cdot R_{E}\cdot \prod_{p}c_{p}}
+     {|E(\mathbb{Q})_{\mathrm{tors}}|^{2}},
+\]
+trong đó $R_{E}$ là regulator, $\Omega_{E}$ là thể tích thực, và $c_{p}$ là Tamagawa number.  
+Từ dãy khớp Kummer trong Mục~2.2, nhóm $\mathrm{Sel}^{(p)}$ kiểm soát đồng thời $\Sha(E/\mathbb{Q})[p]$ và kích thước $E(\mathbb{Q})/pE(\mathbb{Q})$, do đó các thống kê về $\mathrm{Sel}^{(p)}$ cung cấp dữ liệu thực nghiệm cho sự phân bố bậc không của $L(E,s)$ tại $s=1$.  
+Xem \cite[Chương~X,~\S4]{Silverman2009}.
+\end{proposition}
+
+\begin{corollary}[Từ dữ liệu Selmer tới tính chất phân tích của $L$–chuỗi]\label{cor:analytic-selmer}
+Các kết quả trung bình của Bhargava--Shankar:
+\[
+\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(2)}\right)=3,\qquad
+\operatorname{Avg}\!\left(\#\,\mathrm{Sel}^{(3)}\right)=4,
+\]
+kết hợp với ~\ref{cor:selmer-parity}, gợi ý rằng phần lớn các đường cong elliptic có bậc không của $L(E,s)$ tại $s=1$ bằng $0$ hoặc $1$.  
+Do đó, trung bình hạng nhỏ tương thích với kỳ vọng phân tích từ hàm $L$, củng cố mối liên hệ giữa thống kê nhóm Selmer và phân bố của giá trị $L(E,1)$.
+\end{corollary}
+
+\subsection{Nhận xét tổng hợp và ý nghĩa đối đồng điều}
+
+\begin{theorem}\label{thm:analytic-cohomological-balance}
+Trong khung toàn cục, ba mặt của cùng một tam giác khái niệm liên kết như sau:
+\[
+\text{nghiệm số}\quad\leftrightarrow\quad
+\text{phân hoach của rank và nhóm Selmer}\quad\leftrightarrow\quad
+\text{Bậc không của }L(E,s)\text{ tại }s=1.
+\]
+Mỗi cạnh tương ứng với một định lý sâu:  
+\begin{itemize}
+    \item nghiệm số $\leftrightarrow$ phân hoạch của rank: giả thuyết phân hoạch (\cite{Dokchitser2008}).  
+    \item Rank $\leftrightarrow$ bậc không của $L(E,s)$: Birch--Swinnerton--Dyer Conjecture.  
+    \item nghiệm số $\leftrightarrow$ $L(E,s)$: phương trình hàm phân tích của $L(E,s)$.  
+\end{itemize}
+Từ góc nhìn đối đồng điều, phân hoạch là biểu hiện của \emph{Euler characteristic} của mô–đun Tate $T_{p}(E)$, trong khi nghiệm số là hệ số epsilon của cùng biểu diễn.  
+Từ góc nhìn phân tích, phân hoạch phản ánh dấu đối xứng của hàm $L$ quanh $s=1$.  
+Sự trùng khớp này là cầu nối giữa số học hình học và phân tích điều hòa trên nhóm Galois.
+\end{theorem}
+
+\paragraph{Động lực.}
+Phân tích này cho thấy các kết quả thống kê về nhóm Selmer không chỉ là kết quả đếm quỹ đạo thuần túy, mà còn mang ý nghĩa sâu sắc trong việc giải thích hiện tượng phân hoạch và bậc không của $L(E,s)$ — hai trọng tâm trong Giả thuyết Birch–Swinnerton–Dyer.
+
+\paragraph{Ý nghĩa.}
+Phần này củng cố mối liên kết giữa dữ liệu đối đồng điều (nhóm Selmer, nhóm Tate--Shafarevich) và các đại lượng phân tích (nghiệm số, giá trị $L(E,1)$).  
+Sự đồng bộ giữa các phương diện này phản ánh nguyên lý “arithmetic–analytic compatibility”, là một nền tảng của số học hiện đại.
+
+\paragraph{Kết nối.}
+Phần tiếp theo sẽ khai thác sự tương thích giữa đối đồng điều và phân tích này để đề xuất các hướng nghiên cứu mở:  
+mở rộng giả thuyết phân hoạch sang các trường tổng quát hơn, khai triển thống kê $p$--Selmer cho $p>3$, và kết nối trực tiếp giữa dữ liệu thực nghiệm về nghiệm số và kích thước nhóm Selmer trong khuôn khổ của \emph{lý thuyết bất biến số học}.

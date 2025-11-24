@@ -1,0 +1,53 @@
+\chapter{Kết Luận}
+
+\section{Tóm tắt}
+
+Kết quả nền tảng của Bhargava về mật độ các biệt thức của vành và trường bậc bốn \cite{BhargavaAnnals2005} đã chỉ ra rằng một \emph{không gian tiền--đồng dạng} cùng với một bất biến tương đối (biệt thức) có thể được dùng để tham số hoá các đối tượng số học bằng \emph{quỹ đạo nguyên} của một nhóm đại số tuyến tính; kỹ thuật \emph{geometry of numbers} và \emph{geometric sieve} cho phép đếm chính xác các quỹ đạo có bất biến bị chặn và giải thích hằng số chính như một tích Euler các mật độ địa phương.
+
+Trên nền đó, Bhargava--Shankar \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013} đã thiết lập hai bức tranh song song: 
+(i) hành động của \(\mathrm{GL}_{2}(\mathbb{Z})\) trên \(\operatorname{Sym}^{4}(\mathbb{Z}^{2})\) (binary quartic forms) mã hoá các lớp trong nhóm hai–Selmer, và 
+(ii) hành động của \(\mathrm{SL}_{3}(\mathbb{Z})\) trên \(\operatorname{Sym}^{3}(\mathbb{Z}^{3})\) (ternary cubic forms) mã hoá các lớp trong nhóm ba–Selmer. 
+Bằng việc đếm quỹ đạo trong miền cơ bản đã giảm kèm điều kiện địa phương tương thích (khả nghiệm địa phương của phủ), họ chứng minh rằng kích thước trung bình của nhóm hai–Selmer bằng ba và kích thước trung bình của nhóm ba–Selmer bằng bốn. 
+Kết hợp với dãy chính xác Kummer (Mục~2.2) suy ra cận trên hữu hiệu cho hạng Mordell–Weil trung bình của các đường cong elliptic được sắp xếp theo chiều cao.
+
+\paragraph{Phân tích khung lý thuyết bất biến số học trong tài liệu Dao Phuong Bac (2025).}
+Bản thảo \emph{On Some Aspects of the Paper of Bhargava–Shankar} (tháng 04/2025) của Dao Phuong Bac \cite{DaoPhuongBac2025} cung cấp một phân tích có hệ thống về cách các bước hình học (miền cơ bản, lý thuyết giảm, ràng buộc địa phương) được tổ chức trong khung \emph{arithmetic invariant theory} và tương tác với đồng điều học Galois, nhấn mạnh vai trò của các sơ đồ địa phương–toàn cục trong việc đưa quỹ đạo về phần tử Selmer, cũng như gợi mở các mở rộng bậc cao theo hướng tiền–đồng dạng của Bhargava–Gross \cite{BhargavaGrossAIT2012}. 
+Điểm nhấn của phần phân tích này là làm rõ \emph{luồng suy luận} từ dữ liệu bất biến \((I,J,\Delta)\) đến phủ \(n\)–lần và điều kiện Selmer, giúp biến kỹ thuật đếm quỹ đạo thành một ``cỗ máy'' đồng nhất cho nhiều bậc phủ khác nhau.
+
+Chuỗi kết quả \(\rightarrow\) phương pháp đếm \(\rightarrow\) bản đồ đồng điều học cho thấy sự chuyển dịch từ \emph{lý thuyết bất biến cổ điển} sang \emph{thống kê số học hiện đại}: các bất biến đại số và hình học của quỹ đạo không chỉ phân loại cấu trúc đại số, mà còn \emph{đo đếm} được các đại lượng thống kê sâu như kích thước trung bình của nhóm Selmer, từ đó kiểm soát hạng trung bình.
+
+\section{Kì vọng của báo cáo}
+
+Với kích thước trung bình của nhóm hai–Selmer và ba–Selmer đã được xác định \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013}, dãy Kummer suy ra cận trên ý nghĩa cho hạng Mordell–Weil trung bình khi sắp xếp theo chiều cao. 
+Những cận này nhất quán với \emph{Giả thuyết Birch--Swinnerton--Dyer} (bậc không của \(L(E,s)\) tại \(s=1\) bằng hạng) và \emph{Giả thuyết phân hoạch} (tính chẵn--lẻ của hạng bằng dấu root number) ở cấp độ thống kê, bổ sung cho các kết quả đồng điều--phân tích của Dokchitser--Dokchitser về phân hoạch \cite{Dokchitser2008}. 
+Trong dài hạn, viễn cảnh \emph{hạng trung bình nhỏ hơn hoặc bằng một} củng cố kỳ vọng rằng đối với ``đa số'' đường cong elliptic, hạng bằng \(0\) hoặc \(1\); đây là cấu hình thuận lợi để kiểm tra các dự đoán của Giả thuyết Birch--Swinnerton--Dyer trên phổ rộng.
+
+Trong \emph{Elliptic Curve Cryptography}, các tham số an toàn đòi hỏi nhóm điểm \(E(\mathbb{F}_{q})\) có cấu trúc gần nguyên tố và đường cong không có tính chất đặc biệt gây suy yếu công suất bảo mật. 
+Các hiểu biết thống kê về hạng và về kích thước trung bình của các nhóm \(p\)–Selmer (nhất là \(p=2,3\)) cung cấp chỉ dấu về ``độ thường gặp'' của các hiện tượng hình học--đồng điều có thể ảnh hưởng đến phân bố điểm hữu tỉ và cấu trúc giảm modulo \(p\); qua đó hỗ trợ thiết kế và kiểm chứng heuristics trong sinh ngẫu nhiên đường cong phục vụ mật mã. 
+Mặc dù các kết quả trung bình là phát biểu trên \(\mathbb{Q}\), chúng tạo nền tảng lý thuyết để hiểu khuynh hướng tổng quát khi chuyển sang mô hình trên trường hữu hạn.
+
+Một hướng tổng hợp giàu tiềm năng là gắn khung \emph{arithmetic invariant theory} với lý thuyết dạng modular và hàm \(L\)–\(p\)–adic. 
+Cụ thể:
+\begin{itemize}
+    \item Sử dụng các đồng nhất thức giữa bất biến \((I,J,\Delta)\) và chuẩn tắc \(j\) để tổ chức các họ đường cong elliptic theo \emph{mức độ gần} với các dạng modular có hệ số Fourier được kiểm soát; 
+    \item Khai thác hàm \(L\)–\(p\)–adic và thước đo Iwasawa để theo dõi biến thiên của bậc không trong họ, rồi so sánh với \emph{đếm quỹ đạo} có bất biến bị chặn khi \(X\to\infty\);
+    \item Kết nối các mật độ địa phương trong sàng hình học với các hệ số epsilon và root numbers địa phương trong phương trình chức năng, nhằm ``dịch'' điều kiện Selmer địa phương sang ngôn ngữ phân tích của hàm \(L\).
+\end{itemize}
+
+Nhìn tổng thể, chương trình này cho thấy:
+\begin{align*}
+&\text{Hình học quỹ đạo và bất biến} \\
+&\quad\Longleftrightarrow\quad
+\text{Đồng điều học Galois và phủ } n\text{–lần}\\
+&\quad\Longleftrightarrow\quad
+\text{Thống kê Selmer và hạng trung bình}.
+\end{align*}
+\emph{Arithmetic invariant theory} đóng vai trò chiếc cầu nối: 
+từ mô tả hình học (quỹ đạo, miền cơ bản, bất biến) \(\rightarrow\) bản đồ đồng điều học (dãy Kummer, lớp trong \(H^{1}(\mathbb{Q},E[n])\)) \(\rightarrow\) kết luận thống kê (kích thước trung bình nhóm Selmer, cận hạng trung bình). 
+Việc tích hợp thêm với dạng modular và hàm \(L\)–\(p\)–adic hứa hẹn hoàn thiện ``tam giác'' \emph{hình học--đồng điều--phân tích}, mở đường cho các tiến bộ định lượng mới quanh Giả thuyết Birch--Swinnerton--Dyer.
+
+\paragraph{Kết luận.}
+Từ \cite{BhargavaAnnals2005} qua \cite{BhargavaShankarAnnals2015,BhargavaShankarTernaryCubic2013} tới phân tích của Dao Phuong Bac (2025)\cite{DaoPhuongBac2025}, câu chuyện nhất quán ở chỗ: 
+\emph{bất biến} không chỉ \emph{phân loại} mà còn \emph{đếm được} và \emph{dẫn đạo} các đại lượng thống kê sâu. 
+Việc tiếp tục mở rộng khuôn khổ này sang các bậc phủ cao hơn và gắn kết với phân tích dạng modular sẽ là bước đi tự nhiên để đẩy giới hạn hiện tại về hạng trung bình xuống thấp hơn nữa, hướng tới mốc đầy tham vọng \emph{hạng trung bình nhỏ hơn hoặc bằng một nửa}. 
+\qedhere

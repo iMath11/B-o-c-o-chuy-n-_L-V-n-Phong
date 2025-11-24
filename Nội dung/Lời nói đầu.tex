@@ -1,0 +1,134 @@
+\chapter{Lời nói đầu}
+
+\section{Bối cảnh và động lực nghiên cứu}
+
+Bài toán về \emph{hạng Mordell–Weil trung bình} của các đường cong elliptic
+trên trường số $\mathbb{Q}$ là một trong những vấn đề trung tâm của hình học số học hiện đại.
+Theo định lý Mordell–Weil cổ điển, với mọi đường cong elliptic $E/\mathbb{Q}$ ta có
+\[
+E(\mathbb{Q}) \;\cong\; \mathbb{Z}^{r} \oplus E(\mathbb{Q})_{\mathrm{tors}},
+\]
+trong đó $r = \mathrm{rank}(E)$ được gọi là \emph{hạng đại số} của $E$.
+Giả thuyết Birch–Swinnerton–Dyer (BSD) tiên đoán rằng $r$
+bằng đúng bậc triệt tiêu của hàm $L(E,s)$ tại điểm $s=1$.
+Việc hiểu hành vi trung bình của $r$ khi $E$ biến thiên trong một họ tự nhiên
+của các đường cong elliptic là một hướng tiếp cận mang tính thống kê của giả thuyết BSD,
+kết nối dữ liệu giải tích và dữ liệu số học.
+
+Năm 2015, Bhargava và Shankar~\cite{BhargavaShankarAnnals2015}
+đã đạt được một đột phá lớn khi chứng minh rằng
+kích thước trung bình của nhóm $2$-Selmer của tất cả các đường cong elliptic trên $\mathbb{Q}$,
+khi được sắp xếp theo \emph{chiều cao ngây thơ}
+\[
+H(E_{A,B}) \;=\; \max(4|A|^3,\, 27B^2),
+\]
+là bằng $3$.  
+Từ đó họ suy ra rằng giới hạn trên của hạng trung bình (theo limsup) không vượt quá $1{,}5$.
+Đây là cận đầu tiên \emph{không phụ thuộc điều kiện nào}
+về tính bị chặn của hạng trung bình của các đường cong elliptic trên $\mathbb{Q}$.
+
+Phương pháp của Bhargava–Shankar, sau đó được mở rộng cho nhóm $3$-Selmer~\cite{BhargavaShankarTernaryCubic2013},
+dựa trên sự kết hợp giữa \emph{lý thuyết bất biến số học} (Arithmetic Invariant Theory),
+lý thuyết thu gọn (reduction theory) của các dạng bậc hai và bậc ba,
+và kỹ thuật \emph{hình học của số} (geometry of numbers)
+để đếm các quỹ đạo nguyên của các biểu diễn đại số có bất biến bị chặn.
+
+Báo cáo này, được viết theo tinh thần của bài \cite{DaoPhuongBac2025} của Đào~Phương~Bắc~(2025),
+tập trung phân tích cấu trúc toán học và hệ thống khái niệm đằng sau phương pháp Bhargava–Shankar,
+đặc biệt là cách diễn giải thông qua \emph{lý thuyết bất biến số học}
+(AIT – Arithmetic Invariant Theory) như đã được phát triển bởi
+Gross và Bhargava~\cite{BhargavaGrossAIT2012}.
+Thay vì đưa ra số liệu hay kết quả mới, mục tiêu của bài là
+làm rõ mối liên hệ giữa các lĩnh vực tưởng chừng khác biệt –
+đối đồng điều Galois, lý thuyết bất biến, và hình học quỹ đạo –
+và chỉ ra cách chúng kết hợp để giải quyết
+bài toán về hạng trung bình của các đường cong elliptic.
+
+\section{Mục tiêu của báo cáo}
+
+Báo cáo này có ba mục tiêu chính:
+
+\begin{enumerate}
+\item Trình bày một cách hệ thống nền tảng lý thuyết của các kết quả Bhargava–Shankar,
+từ định nghĩa khía cạnh của nhóm Selmer cho đến cách mô tả chúng
+bằng các quỹ đạo nguyên của dạng bậc hai và bậc ba.
+\item Diễn giải các cấu trúc trên trong ngôn ngữ của lý thuyết bất biến số học:
+tác động của các nhóm đại số tuyến tính trên không gian vectơ tiền thuần nhất
+(prehomogeneous vector spaces) và hình học của không gian thương tương ứng.
+\item Xác định các hướng mở rộng khả thi của phương pháp Bhargava–Shankar
+cho các biểu diễn bậc cao hơn (ví dụ dạng bậc 6),
+và thảo luận khả năng cải thiện thêm cận trên của hạng trung bình,
+tiến gần đến giá trị dự đoán $1/2$ của Goldfeld và Katz–Sarnak.
+\end{enumerate}
+
+Trên phương diện toán học, ta làm việc trong khuôn khổ
+\[
+S_p(E)
+\;=\;
+\ker\!\left(
+H^1(\mathbb{Q},E[p])
+\;\longrightarrow\;
+\prod_v H^1(\mathbb{Q}_v,E)
+\right),
+\]
+với $S_p(E)$ là nhóm $p$-Selmer.
+
+Khi $p=2$, các lớp trong $S_2(E)$ tương ứng một–một
+với các lớp đẳng cấu của các phủ $2$ bậc khả dĩ trên $\mathbb{Q}$ của $E$
+(lớp phủ giải được địa phương),
+và cũng tương đương với các quỹ đạo của $\GL_2(\mathbb{Z})$
+trên không gian các dạng bậc bốn hai biến
+\[
+f(x,y) = ax^4 + bx^3y + cx^2y^2 + dxy^3 + ey^4,
+\]
+với các bất biến $(I,J)$ thỏa mãn $\Delta(f) = 4I^3 - J^2$.
+Cầu nối tường minh này giữa đối đồng điều Galois và lý thuyết bất biến
+là hạt nhân khái niệm của toàn bộ phương pháp Bhargava–Shankar.
+
+Lý thuyết bất biến số học xuất hiện như một ngôn ngữ chung,
+thống nhất giữa cấu trúc hình học của quỹ đạo đại số
+và dữ liệu đồng điều của các nhóm Selmer.
+Mong muốn của báo cáo là chỉ ra một phần mối liên kết giữa:
+\[
+\text{Đường cong elliptic}
+\;\longleftrightarrow\;
+\text{Đối đồng điều Galois}
+\;\longleftrightarrow\;
+\text{Quỹ đạo bất biến}.
+\]
+Qua đó, ta hiểu rõ hơn tại sao các kết quả về hạng trung bình không phải là phép đếm tổ hợp khác thường,
+mà là hệ quả tự nhiên của các đối xứng bất biến chi phối cấu trúc số học của $E/\mathbb{Q}$.
+
+\section{Cấu trúc của báo cáo}
+
+Bài báo cáo được chia thành các phần chính:
+
+\begin{enumerate}
+  \item \textit{Trình bày cơ sở lý thuyết về đường cong elliptic,
+  nhóm Mordell–Weil và nhóm Selmer, kèm nền tảng của đối đồng điều Galois cần thiết.}
+  \item \textit{Tóm tắt và phân tích các kết quả chủ chốt của Bhargava–Shankar,
+  giải thích cơ chế hình học–số học đằng sau các cận trung bình,
+  và kết nối chúng với ngôn ngữ bất biến.}
+  \item \textit{Thảo luận các hướng nghiên cứu tiếp theo,
+  mở rộng kỹ thuật hình học–sàng (geometric sieve)
+  và đếm quỹ đạo sang các dạng bậc cao hơn và nhóm Selmer bậc lớn hơn.}
+  \item \textit{Tổng hợp, nêu một vài ý nghĩa lý thuyết và hệ quả
+  cho thống kê số học và giả thuyết BSD.}
+\end{enumerate}
+
+Qua việc phân tích và hệ thống hóa phương pháp Bhargava–Shankar,
+báo cáo hy vọng:
+\begin{itemize}
+\item Cho thấy mối quan hệ giữa tính giải được địa phương,
+các nhóm Selmer, và các quỹ đạo nguyên trong khuôn khổ lý thuyết bất biến số học.
+\item Giải thích nguyên nhân cấu trúc của các hằng số xuất hiện
+trong kết quả Bhargava–Shankar: $3$ (với nhóm $2$-Selmer) và $4$ (với nhóm $3$-Selmer).
+\item Đề xuất và phác thảo các hướng mở rộng hợp lý
+có thể dẫn đến cận trung bình nhỏ hơn trong tương lai.
+\end{itemize}
+
+Nói chung, báo cáo này đặt công trình của Bhargava–Shankar
+trong bối cảnh tổng quát của hình học số học hiện đại,
+và cho thấy rằng việc hạng trung bình của các đường cong elliptic là bị chặn
+chính là một biểu hiện tự nhiên của các đối xứng bất biến
+ẩn sâu trong cấu trúc số học của chúng.

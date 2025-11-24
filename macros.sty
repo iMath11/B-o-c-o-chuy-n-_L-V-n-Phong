@@ -1,0 +1,544 @@
+
+% \ProvidesPackage{macros}
+% % ================== Engine & Language ==================
+% \RequirePackage{iftex}
+% \ifPDFTeX
+%   \RequirePackage[utf8]{inputenc}
+%   \RequirePackage[T5]{fontenc}      % Vietnamese (pdfLaTeX)
+% \fi
+% % Ngôn ngữ: dùng babel (phổ biến, ổn định cho cả pdfLaTeX/Xe/Lua)
+% \RequirePackage[english]{babel}
+% \RequirePackage{csquotes}
+
+% % ================== Page Setup ==================
+% \RequirePackage[a4paper, left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+
+% % ================== Core Packages ==================
+% \RequirePackage{graphicx,xcolor}
+% \RequirePackage{amsmath,amsthm,amsfonts,amssymb,amscd,mathtools}
+% \RequirePackage{bm}          % \bm (bold math)
+% \RequirePackage{mathrsfs}    % \mathscr
+% \RequirePackage{thmtools}    % Advanced theorem envs
+% \RequirePackage{enumitem}    % List customization
+% \RequirePackage{microtype}   % Typography improv.
+% \RequirePackage{booktabs}    % Nice tables
+% \RequirePackage{array}
+% \RequirePackage{caption}
+
+% % ================== Hyperref & Cleveref ==================
+% % Màu thương hiệu
+% \definecolor{amcsblue}{RGB}{0,87,166}
+% \definecolor{amcsdark}{RGB}{51,51,51}
+
+% % Hyperref (đặt trước cleveref)
+% \RequirePackage[
+%   bookmarksnumbered,
+%   colorlinks,
+%   linkcolor=amcsblue,
+%   citecolor=amcsblue,
+%   urlcolor=amcsblue,
+%   pdfpagelabels=true,
+%   plainpages=false
+% ]{hyperref}
+
+% % Cleveref (phải sau hyperref)
+% \RequirePackage[nameinlink,noabbrev]{cleveref}
+
+% % ================== Typography & Lists ==================
+% \microtypesetup{protrusion=true,expansion=true}
+% \setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
+% \setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
+% \setlength{\abovedisplayskip}{8pt}
+% \setlength{\belowdisplayskip}{8pt}
+% \captionsetup{labelfont=bf,skip=4pt,position=top}
+% \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% % ================== Theorem System ==================
+% % Một bộ đếm chung theo section
+% \declaretheorem[name=Theorem, numberwithin=section]{theorem}
+% \declaretheorem[name=Lemma, sibling=theorem]{lemma}
+% \declaretheorem[name=Proposition, sibling=theorem]{proposition}
+% \declaretheorem[name=Corollary, sibling=theorem]{corollary}
+
+% \declaretheorem[name=Definition, style=definition, sibling=theorem]{definition}
+% \declaretheorem[name=Example,    style=definition, sibling=theorem]{example}
+% \declaretheorem[name=Exercise,   style=definition, sibling=theorem]{exercise}
+% \declaretheorem[name=Problem,    style=definition, sibling=theorem]{problem}
+% \declaretheorem[name=Conjecture, style=definition, sibling=theorem]{conjecture}
+% \declaretheorem[name=Criterion,  style=definition, sibling=theorem]{criterion}
+
+% \declaretheorem[name=Remark,     style=remark, sibling=theorem]{remark}
+% \declaretheorem[name=Conclusion, style=remark, sibling=theorem]{conclusion}
+% \declaretheorem[name=Summary,    style=remark, sibling=theorem]{summary}
+
+% % Proof variants
+% \newenvironment{proofsketch}{\begin{proof}[Proof sketch]}{\end{proof}}
+% \newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+
+% % ================== Cleveref Names ==================
+% \crefname{theorem}{Theorem}{Theorems}
+% \crefname{lemma}{Lemma}{Lemmas}
+% \crefname{proposition}{Proposition}{Propositions}
+% \crefname{corollary}{Corollary}{Corollaries}
+% \crefname{definition}{Definition}{Definitions}
+% \crefname{example}{Example}{Examples}
+% \crefname{exercise}{Exercise}{Exercises}
+% \crefname{remark}{Remark}{Remarks}
+% \crefname{problem}{Problem}{Problems}
+% \crefname{conjecture}{Conjecture}{Conjectures}
+% \crefname{equation}{Equation}{Equations} % Mặc định của cleveref cho eqn cũng tốt; giữ rõ ràng
+
+% % ================== Operators & Sets ==================
+% \DeclareMathOperator{\Hom}{Hom}   \DeclareMathOperator{\End}{End}
+% \DeclareMathOperator{\Aut}{Aut}   \DeclareMathOperator{\Spec}{Spec}
+% \DeclareMathOperator{\Ker}{Ker}   \DeclareMathOperator{\coker}{coker}
+% \DeclareMathOperator{\im}{Im}     \DeclareMathOperator{\Tr}{Tr}
+% \DeclareMathOperator{\rank}{rank} \DeclareMathOperator{\Span}{span}
+% \DeclareMathOperator{\Int}{Int}   \DeclareMathOperator{\Ext}{Ext}
+% \DeclareMathOperator{\Tor}{Tor}   \DeclareMathOperator{\Id}{Id}
+% \DeclareMathOperator{\diag}{diag}
+% \DeclareMathOperator{\Ann}{Ann}
+% \DeclareMathOperator{\pr}{pr}
+% \DeclareMathOperator{\Ob}{Ob}
+% \DeclareMathOperator{\Mor}{Mor}
+% \DeclareMathOperator{\rel}{rel}
+% \DeclareMathOperator{\LES}{LES}
+% \DeclareMathOperator{\SES}{SES}
+% \newcommand{\N}{\mathbb{N}} \newcommand{\Z}{\mathbb{Z}} \newcommand{\Q}{\mathbb{Q}}
+% \newcommand{\R}{\mathbb{R}} \newcommand{\C}{\mathbb{C}} \newcommand{\F}{\mathbb{F}}
+% \newcommand{\B}{\mathbb{B}} \newcommand{\PP}{\mathbb{P}}
+% \newcommand{\calA}{\mathcal{A}} \newcommand{\calO}{\mathcal{O}}
+% \newcommand{\scrF}{\mathscr{F}}
+
+
+% % --- Algebraic geometry / scheme theory ---
+% \DeclareMathOperator{\Proj}{Proj}
+% \DeclareMathOperator{\Pic}{Pic}
+% \DeclareMathOperator{\Div}{Div}
+% \DeclareMathOperator{\Res}{Res}
+% \DeclareMathOperator{\Lie}{Lie}
+% \DeclareMathOperator{\codim}{codim}
+% \DeclareMathOperator{\Supp}{Supp}
+% \DeclareMathOperator{\Hilb}{Hilb}
+% \DeclareMathOperator{\Quot}{Quot}
+% \DeclareMathOperator*{\colim}{colim}
+
+% % --- Number theory and cohomology ---
+% \DeclareMathOperator{\Gal}{Gal}
+% \DeclareMathOperator{\Sel}{Sel}
+% \DeclareMathOperator{\Sha}{Sha}
+% \DeclareMathOperator{\Cl}{Cl}
+% \DeclareMathOperator{\Jac}{Jac}
+% \DeclareMathOperator{\ord}{ord}
+% \DeclareMathOperator{\Norm}{N}
+% \DeclareMathOperator{\Frob}{Frob}
+% \DeclareMathOperator{\Br}{Br}
+
+% % --- Invariant theory / representation theory ---
+% \DeclareMathOperator{\Disc}{Disc}
+% \DeclareMathOperator{\Stab}{Stab}
+% \DeclareMathOperator{\Ad}{Ad}
+% \DeclareMathOperator{\Inv}{Inv}
+% \DeclareMathOperator{\Rep}{Rep}
+% \DeclareMathOperator{\Iso}{Iso}
+% \DeclareMathOperator{\GL}{GL}
+% \DeclareMathOperator{\SL}{SL}
+% \DeclareMathOperator{\SO}{SO}
+% \DeclareMathOperator{\Sp}{Sp}
+% \DeclareMathOperator{\U}{U}
+
+% % --- Homological algebra ---
+% \DeclareMathOperator{\Coker}{Coker}
+
+% % --- Miscellany ---
+% \DeclareMathOperator{\Sym}{Sym}
+% \DeclareMathOperator{\Vol}{Vol}
+% \DeclareMathOperator{\vol}{vol}
+% \DeclareMathOperator{\Quad}{Quad}
+% \DeclareMathOperator{\Avg}{Avg}
+% \DeclareMathOperator{\Hess}{Hess}
+% \DeclareMathOperator{\E}{\mathbb{E}}
+
+
+% % --- Local and adelic notation ---
+% \newcommand{\Adele}{\mathbb{A}}
+% \newcommand{\Af}{\mathbb{A}_f}
+% \newcommand{\OO}{\mathcal{O}}
+% \newcommand{\p}{\mathfrak{p}}
+% \newcommand{\m}{\mathfrak{m}}
+% \DeclareMathOperator{\ordp}{ord_{\mathfrak{p}}}
+
+% % --- Blackboard bold / calligraphic shortcuts ---
+% \newcommand{\A}{\mathbb{A}}
+% \newcommand{\kk}{\mathbf{k}}
+
+% % ================== New shorthands used in Sections I–IV ==================
+% \newcommand{\st}{\mathrm{st}}
+% \newcommand{\reg}{\mathrm{reg}}
+% \newcommand{\loc}{\mathrm{loc}}
+% \newcommand{\ind}{\mathbf{1}}
+
+% \newcommand{\calB}{\mathcal{B}}
+% \newcommand{\calC}{\mathcal{C}}
+% \newcommand{\calG}{\mathcal{G}}
+% \newcommand{\calH}{\mathcal{H}}
+% \newcommand{\calL}{\mathcal{L}}
+% \newcommand{\calQ}{\mathcal{Q}}
+% \newcommand{\calS}{\mathcal{S}}
+
+% % --- Group schemes ---
+% \newcommand{\Gm}{\mathbf{G}_m}
+% \newcommand{\Ga}{\mathbf{G}_a}
+
+% % --- Cohomology shorthands ---
+% \newcommand{\Hh}{H}
+% \newcommand{\Hone}{H^1}
+% \newcommand{\Htwo}{H^2}
+% \DeclareMathOperator{\fppf}{fppf}
+% \DeclareMathOperator{\et}{\acute{e}t}
+% \newcommand{\Shaone}{\Sha^1}
+
+% % --- AIT specific ---
+% \newcommand{\DiscPol}{\Disc}
+% \DeclareMathOperator{\Cov}{Cov}
+% \DeclareMathOperator{\Mass}{Mass}
+% \DeclareMathOperator{\Height}{H}
+% \newcommand{\DeltaInv}{\Delta}
+
+
+
+
+% % ================== Delimiters ==================
+% \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+% \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+% \DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+% \DeclarePairedDelimiter{\braces}{\lbrace}{\rbrace}
+% \DeclarePairedDelimiter{\bracks}{\lbrack}{\rbrack}
+% \DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\, #1 \,}
+
+% % ================== Text helpers ==================
+% \newcommand{\myterm}[1]{\textbf{#1}}
+% \newcommand{\ie}{i.e.,\ }
+% \newcommand{\eg}{e.g.,\ }
+% \newcommand{\wrt}{w.r.t.\ }
+
+% % ================== Auto-Label (safe defaults) ==================
+% % Nguyên tắc: tự tạo \label "prefix:number" khi bắt đầu môi trường.
+% % Mặc định kích hoạt cho: theorem-like & equation (đơn).
+% % Tránh áp dụng cho align/gather/multline vì có thể nhiều số trong một môi trường.
+% \makeatletter
+% \newif\ifamcs@autolabel
+% \amcs@autolabeltrue % chuyển sang \amcs@autolabelfalse nếu muốn tắt toàn cục
+
+% \newcommand{\AutoLabelEnv}[3]{% #1 env, #2 prefix, #3 counter
+%   \ifamcs@autolabel
+%     \AtBeginEnvironment{#1}{%
+%       \protected@edef\__amcs@autokey{#2:\csname the#3\endcsname}%
+%       \label{\__amcs@autokey}%
+%     }%
+%   \fi
+% }
+% \makeatother
+
+% % Theorem-like (dùng chung counter 'theorem')
+% \AutoLabelEnv{theorem}{thm}{theorem}
+% \AutoLabelEnv{lemma}{lem}{theorem}
+% \AutoLabelEnv{proposition}{prop}{theorem}
+% \AutoLabelEnv{corollary}{cor}{theorem}
+% \AutoLabelEnv{definition}{def}{theorem}
+% \AutoLabelEnv{example}{exa}{theorem}
+% \AutoLabelEnv{exercise}{ex}{theorem}
+% \AutoLabelEnv{remark}{rmk}{theorem}
+% \AutoLabelEnv{problem}{prob}{theorem}
+% \AutoLabelEnv{conjecture}{conj}{theorem}
+% \AutoLabelEnv{criterion}{crit}{theorem}
+
+% % Phương trình: chỉ auto-label cho 'equation' (một số duy nhất)
+% \AutoLabelEnv{equation}{eq}{equation}
+% % Nếu bạn chấp nhận rủi ro, có thể bật thêm — nhưng KHÔNG khuyến nghị:
+% % \AutoLabelEnv{align}{eq}{equation}
+% % \AutoLabelEnv{gather}{eq}{equation}
+% % \AutoLabelEnv{multline}{eq}{equation}
+
+% \endinput
+\ProvidesPackage{macros}
+% ================== Engine & Language ==================
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T5]{fontenc} % Vietnamese (pdfLaTeX)
+  \RequirePackage[main=vietnamese,english]{babel}
+\else
+  % XeLaTeX/LuaLaTeX: dùng polyglossia + fontspec
+  \RequirePackage{fontspec}
+  \RequirePackage{polyglossia}
+  \setdefaultlanguage{vietnamese}
+  \setotherlanguages{english}
+  % Chọn font có hỗ trợ tiếng Việt:
+  % Bạn có thể đổi sang Times New Roman nếu muốn:
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont{TeX Gyre Termes}[
+    Extension = .otf,
+    UprightFont = *-regular,
+    BoldFont    = *-bold,
+    ItalicFont  = *-italic,
+    BoldItalicFont = *-bolditalic
+  ]
+\fi
+\RequirePackage{csquotes}
+
+% ================== Page Setup ==================
+\RequirePackage[a4paper, left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+
+% ================== Core Packages ==================
+\RequirePackage{graphicx,xcolor}
+\RequirePackage{amsmath,amsthm,amsfonts,amssymb,amscd,mathtools}
+\RequirePackage{bm}
+\RequirePackage{mathrsfs}
+\RequirePackage{thmtools}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{caption}
+
+% ================== Hyperref & Cleveref ==================
+\definecolor{amcsblue}{RGB}{0,87,166}
+\definecolor{amcsdark}{RGB}{51,51,51}
+
+\RequirePackage[
+  bookmarksnumbered,
+  colorlinks,
+  linkcolor=amcsblue,
+  citecolor=amcsblue,
+  urlcolor=amcsblue,
+  pdfpagelabels=true,
+  plainpages=false
+]{hyperref}
+
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+% ================== Typography & Lists ==================
+\microtypesetup{protrusion=true,expansion=true}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\captionsetup{labelfont=bf,skip=4pt,position=top}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ================== Theorem System ==================
+% In tên tiếng Việt trên PDF, nhưng \begin{theorem} ... \end{theorem} vẫn dùng tiếng Anh.
+\declaretheorem[name=Định~lý, numberwithin=section]{theorem}
+\declaretheorem[name=Bổ~đề, sibling=theorem]{lemma}
+\declaretheorem[name=Mệnh~đề, sibling=theorem]{proposition}
+\declaretheorem[name=Hệ~quả, sibling=theorem]{corollary}
+
+\declaretheorem[name=Định~nghĩa, style=definition, sibling=theorem]{definition}
+\declaretheorem[name=Ví~dụ,    style=definition, sibling=theorem]{example}
+\declaretheorem[name=Bài~tập,  style=definition, sibling=theorem]{exercise}
+\declaretheorem[name=Bài~toán, style=definition, sibling=theorem]{problem}
+\declaretheorem[name=Giả~thuyết, style=definition, sibling=theorem]{conjecture}
+\declaretheorem[name=Tiêu~chuẩn, style=definition, sibling=theorem]{criterion}
+
+\declaretheorem[name=Nhận~xét, style=remark, sibling=theorem]{remark}
+\declaretheorem[name=Kết~luận, style=remark, sibling=theorem]{conclusion}
+\declaretheorem[name=Tóm~lược, style=remark, sibling=theorem]{summary}
+
+% Đổi tiêu đề proof -> Chứng minh
+\ifPDFTeX
+  \addto\captionsvietnamese{\renewcommand{\proofname}{Chứng minh}}
+\else
+  % polyglossia: dùng \gappto để an toàn
+  \makeatletter
+  \@ifpackageloaded{polyglossia}{%
+    \gappto\captionsvietnamese{\renewcommand{\proofname}{Chứng minh}}%
+  }{%
+    \relax
+  }
+  \makeatother
+\fi
+
+% Biến thể proof
+\newenvironment{proofsketch}{\begin{proof}[Phác thảo chứng minh]}{\end{proof}}
+\newenvironment{solution}{\begin{proof}[Lời giải]}{\end{proof}}
+
+% ================== Cleveref Vietnamese Names ==================
+% Số ít / số nhiều
+\crefname{theorem}{Định lý}{Định lý}
+\crefname{lemma}{Bổ đề}{Bổ đề}
+\crefname{proposition}{Mệnh đề}{Mệnh đề}
+\crefname{corollary}{Hệ quả}{Hệ quả}
+\crefname{definition}{Định nghĩa}{Định nghĩa}
+\crefname{example}{Ví dụ}{Ví dụ}
+\crefname{exercise}{Bài tập}{Bài tập}
+\crefname{remark}{Nhận xét}{Nhận xét}
+\crefname{problem}{Bài toán}{Bài toán}
+\crefname{conjecture}{Giả thuyết}{Giả thuyết}
+\crefname{criterion}{Tiêu chuẩn}{Tiêu chuẩn}
+\crefname{equation}{Phương trình}{Phương trình}
+% (Nếu muốn plural khác, có thể dùng \Crefname tương tự.)
+
+% ================== Operators & Sets ==================
+\DeclareMathOperator{\Hom}{Hom}   \DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}   \DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Ker}{Ker}   \DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{Im}     \DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank} \DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Int}{Int}   \DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}   \DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\rel}{rel}
+\DeclareMathOperator{\LES}{LES}
+\DeclareMathOperator{\SES}{SES}
+\newcommand{\N}{\mathbb{N}} \newcommand{\Z}{\mathbb{Z}} \newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}} \newcommand{\C}{\mathbb{C}} \newcommand{\F}{\mathbb{F}}
+\newcommand{\B}{\mathbb{B}} \newcommand{\PP}{\mathbb{P}}
+\newcommand{\calA}{\mathcal{A}} \newcommand{\calO}{\mathcal{O}}
+\newcommand{\scrF}{\mathscr{F}}
+
+% --- Algebraic geometry / scheme theory ---
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator*{\colim}{colim}
+
+% --- Number theory and cohomology ---
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{Sha}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Br}{Br}
+
+% --- Invariant theory / representation theory ---
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\U}{U}
+
+% --- Homological algebra ---
+\DeclareMathOperator{\Coker}{Coker}
+
+% --- Miscellany ---
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Quad}{Quad}
+\DeclareMathOperator{\Avg}{Avg}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\E}{\mathbb{E}}
+
+% --- Local and adelic notation ---
+\newcommand{\Adele}{\mathbb{A}}
+\newcommand{\Af}{\mathbb{A}_f}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\m}{\mathfrak{m}}
+\DeclareMathOperator{\ordp}{ord_{\mathfrak{p}}}
+
+% --- Blackboard bold / calligraphic shortcuts ---
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\kk}{\mathbf{k}}
+
+% ================== New shorthands used in Sections I–IV ==================
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ind}{\mathbf{1}}
+
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calS}{\mathcal{S}}
+
+% --- Group schemes ---
+\newcommand{\Gm}{\mathbf{G}_m}
+\newcommand{\Ga}{\mathbf{G}_a}
+
+% --- Cohomology shorthands ---
+\newcommand{\Hh}{H}
+\newcommand{\Hone}{H^1}
+\newcommand{\Htwo}{H^2}
+\DeclareMathOperator{\fppf}{fppf}
+\DeclareMathOperator{\et}{\acute{e}t}
+\newcommand{\Shaone}{\Sha^1}
+
+% --- AIT specific ---
+\newcommand{\DiscPol}{\Disc}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Mass}{Mass}
+\DeclareMathOperator{\Height}{H}
+\newcommand{\DeltaInv}{\Delta}
+
+% ================== Delimiters ==================
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\DeclarePairedDelimiter{\braces}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\bracks}{\lbrack}{\rbrack}
+\DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\, #1 \,}
+
+% ================== Text helpers ==================
+\newcommand{\myterm}[1]{\textbf{#1}}
+
+% (Tránh viết tắt tiếng Anh như i.e., e.g. nếu bạn muốn thuần Việt)
+% \newcommand{\ie}{tức là\ }
+% \newcommand{\eg}{ví dụ,\ }
+
+% ================== Auto-Label (safe defaults) ==================
+\makeatletter
+\newif\ifamcs@autolabel
+\amcs@autolabeltrue
+
+\newcommand{\AutoLabelEnv}[3]{% #1 env, #2 prefix, #3 counter
+  \ifamcs@autolabel
+    \AtBeginEnvironment{#1}{%
+      \protected@edef\__amcs@autokey{#2:\csname the#3\endcsname}%
+      \label{\__amcs@autokey}%
+    }%
+  \fi
+}
+\makeatother
+
+% Theorem-like (dùng chung counter 'theorem')
+\AutoLabelEnv{theorem}{thm}{theorem}
+\AutoLabelEnv{lemma}{lem}{theorem}
+\AutoLabelEnv{proposition}{prop}{theorem}
+\AutoLabelEnv{corollary}{cor}{theorem}
+\AutoLabelEnv{definition}{def}{theorem}
+\AutoLabelEnv{example}{exa}{theorem}
+\AutoLabelEnv{exercise}{ex}{theorem}
+\AutoLabelEnv{remark}{rmk}{theorem}
+\AutoLabelEnv{problem}{prob}{theorem}
+\AutoLabelEnv{conjecture}{conj}{theorem}
+\AutoLabelEnv{criterion}{crit}{theorem}
+
+% Phương trình: chỉ auto-label cho 'equation'
+\AutoLabelEnv{equation}{eq}{equation}
+% (Không khuyến nghị bật cho align/gather/multline)
+
+\endinput
